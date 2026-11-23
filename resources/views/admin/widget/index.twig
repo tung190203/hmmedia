@@ -1,0 +1,60 @@
+{% extends "admin.index" %}
+
+{% block title %}Quản lý widget{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item active">Widget</li>
+{% endblock %}
+
+{% import "admin.forms.button" as button %}
+
+{% block content %}
+    <hr class="mt-0">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xl-3"></div>
+                <div class="col-xl-6 text-center">
+                    <form action="" method="GET" class="form-filter-top-index">
+                        <div class="row justify-content-center">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <select class="form-control" name="position" onchange="this.form.submit()">
+                                        <option value="all">Tất cả vị trí</option>
+                                        {{ option_positions|raw }}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3 text-left">
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary btn-sm">Tìm kiếm</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-xl-3">
+                    <div class="float-right mb-3">
+                        {{ button.button_save() }}
+                        {{ button.button_create({'link': route('admin_widget_create')}) }}
+                        {{ button.button_delete_checkbox({'link': route('admin_widget_delete_checkbox')}) }}
+                        {{ button.button_back() }}
+                    </div>
+                </div>
+            </div>
+            <form method="post" action="{{ route('admin_widget_save_data_index') }}" id="formDataGrid">
+                {{ csrf_field() }}
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body table-responsive p-0">
+                                {{ dataGrid|raw }}
+                            </div>
+                        </div>
+                        {{ widgets.links()|raw }}
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}

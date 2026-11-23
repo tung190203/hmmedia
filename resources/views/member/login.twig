@@ -1,0 +1,42 @@
+{% extends "index" %}
+{% block content %}
+
+    <div class="page__content">
+        <!-- main content-->
+        <div class="container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a class="link-unstyled" href="{{ route('home_page') }}">{{ __('app.home') }}</a>
+                </li>
+                <li class="breadcrumb-item active">Đăng nhập</li>
+            </ol>
+            <div class="grid-2 mb-50">
+                <div class="grid-2__main grid-2__main--custom">
+
+                    <section class="section-4 h-100">
+                        <div class="section-4__header">
+                            <h2 class="section-4__title">Đăng nhập tài khoản</h2>
+                        </div>
+                        <p class="text-danger p-3">Vui lòng đăng nhập tài khoản</p>
+                    </section>
+                </div>
+
+                {% include 'member/aside' %}
+
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block css %}
+
+{% endblock %}
+
+{% block script_header %}
+    <script type="module">
+        $('#md-signin').data('backdrop', 'static');
+        $('#md-signup').data('backdrop', 'static');
+        $('#md-signin').modal('show');
+    </script>
+{% endblock %}

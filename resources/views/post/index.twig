@@ -1,0 +1,94 @@
+{% extends "index" %}
+{% block content %}
+
+    <div class="page__content">
+        <!-- main content-->
+        <section class="section bg-light overflow-hidden banner-3">
+            <svg class="banner-3__circle-1" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <svg class="banner-3__circle-2" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <svg class="banner-3__circle-3" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <div class="container">
+                <h2 class="section__title text-start mb-0">{{ category.name|default('Tin tức')|upper }}</h2>
+                <div class="mt-2 mt-md-3 mt-xl-20">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a class="link-unstyled" href="{{ route('home_page') }}">Trang chủ</a></li>
+                        <li class="breadcrumb-item active">{{ category.name|default('Tin tức') }}</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="container">
+                    <ul class="nav news-category">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#news-tab-0"
+                               data-bs-toggle="tab">Tất cả</a>
+                        </li>
+                        {% for post_group in post_grouped %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="#news-tab-{{ post_group.category.id }}"
+                                   data-bs-toggle="tab">{{ post_group.category.name }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="news-tab-0">
+                            <div class="row g-3 g-lg-4 g-xl-30 wrap_load_more">
+                                {% include 'post/post_item' with {'posts': all_posts} %}
+                            </div>
+
+                            {% if all_posts.currentPage < all_posts.lastPage %}
+                                <div class="mt-4 mt-xl-40 text-center">
+                                    <a class="n-btn n-btn--light js-load_more" href="#!"
+                                       data-url="{{ route('ajax_load_more') }}" data-page="2"
+                                       data-wrap="news-tab-0"
+                                       data-cat_id="{{ category.id }}"
+                                       data-type="post">Load more</a>
+                                </div>
+                            {% endif %}
+                        </div>
+                        {% for post_group in post_grouped %}
+                            <div class="tab-pane fade" id="news-tab-{{ post_group.category.id }}">
+                                <div class="row g-3 g-lg-4 g-xl-30">
+                                    {% include 'post/post_item' with {'posts': post_group.posts} %}
+                                    {% if post_group.posts|length < 1 %}
+                                        <p class="text-danger">Đang cập nhật..!</p>
+                                    {% endif %}
+                                </div>
+                                {% if post_group.posts|length > 11 %}
+                                    <div class="mt-4 mt-xl-40 text-center">
+                                        <a class="n-btn n-btn--light js-load_more" href="#!"
+                                           data-url="{{ route('ajax_load_more') }}" data-page="2"
+                                           data-wrap="news-tab-{{ post_group.category.id }}"
+                                           data-cat_id="{{ post_group.category.id }}"
+                                           data-type="post">Load more</a>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <nav class="d-flex justify-content-center mt-4 mt-lg-30 mt-xl-60">
+                    {{ posts.links()|raw }}
+                </nav>
+            </div>
+        </section>
+    </div>
+
+{% endblock %}
+
+{% block css %}
+
+{% endblock %}
+
+{% block script %}
+    <!-- Load application javascript libraries -->
+{% endblock %}

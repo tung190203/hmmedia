@@ -1,0 +1,62 @@
+{% extends "admin.index" %}
+
+{% block title %}{{ page.exists ? 'Sửa trang nội dung' : 'Thêm mới trang nội dung' }}{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><a href="{{ route('admin_page') }}">Trang nội dung</a></li>
+    <li class="breadcrumb-item active">{{ page.exists ? 'Sửa trang nội dung' : 'Thêm mới trang nội dung' }}</li>
+{% endblock %}
+
+{% import "admin.forms.input" as formview %}
+{% import "admin.forms.button" as button %}
+
+{% block content %}
+
+    <script src="{{ asset('js/ckfinder/ckfinder.js') }}"></script>
+    <script src="{{ asset('js/ckeditor/ckeditor.js') }}"></script>
+    <script src="{{ asset('backend_assets/js/globals.js') }}"></script>
+    <script>CKFinder.config({connectorPath: '/ckfinder/connector'});</script>
+
+    <hr class="mt-0">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="float-right mb-3">
+                        {{ button.button_save() }}
+                        {% if page.exists %}
+                            {{ button.button_create({'link': route('admin_page_create')}) }}
+                            {{ button.button_delete({'link': route('admin_page_delete', page.id)}) }}
+                        {% endif %}
+                        {{ button.button_back({'link': route('admin_page')}) }}
+                    </div>
+                </div>
+            </div>
+            <div class="card card-primary">
+                <form action="{{ route('admin_page_save', page) }}" method="post" enctype="multipart/form-data"
+                      class="form-horizontal" id="formDataGrid">
+                    {{ csrf_field() }}
+                    <div class="card-body">
+
+                        {{ formview.input({'label': 'Tên trang','name': 'name','value': old('name') ? old('name') : page.name , 'errors': errors}) }}
+                        {{ formview.upload({'label': 'Image','id': 'image','name': 'image',
+                            'id_preview': 'image_preview','id_input_image': 'image_input','value':  old('image') ? old('image') : page.image
+                        }) }}
+                        {{ formview.button_switch({'label': 'Duyệt bài','name': 'state','value': page.state|default(1) , 'id': 'state', 'errors': errors}) }}
+
+{#                        {{ formview.textarea({'label': 'Mô tả ngắn','name': 'sapo','value': old('sapo') ? old('sapo') : page.sapo , 'errors': errors}) }}#}
+                        {{ formview.textarea({'label': 'Nội dung chi tiết','name': 'content','value': old('content') ? old('content') : page.content,'id': 'content','editor': true}) }}
+
+                        {{ formview.input({'label': 'Meta title','name': 'meta_title','value': old('meta_title') ? old('meta_title') : page.meta_title , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Meta keywords','name': 'meta_keys','value': old('meta_keys') ? old('meta_keys') : page.meta_keys , 'errors': errors}) }}
+                        {{ formview.textarea({'label': 'Meta description','name': 'meta_des','value': old('meta_des') ? old('meta_des') : page.meta_des , 'errors': errors}) }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block script %}
+
+{% endblock %}

@@ -1,0 +1,28 @@
+<section class="section overflow-hidden">
+    <svg class="position-absolute bottom-0 start-0 text-primary" viewBox="0 0 100 100"
+         style="z-index: -1; width: 12vw; transform: translate(-60%, -35%);">
+        <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+    </svg>
+    <svg class="position-absolute bottom-0 start-0 text-danger" viewBox="0 0 100 100"
+         style="z-index: -1; width: 18vw; transform: translate(-30%, 50%);">
+        <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+    </svg>
+    <div class="container">
+        <div class="section__subtitle"><span>KHÁCH HÀNG CỦA CHÚNG TÔI</span></div>
+        <h2 class="section__title">ĐƯỢC TIN TƯỞNG BỞI 500+ DOANH NGHIỆP</h2>
+        <div class="partner-slider">
+            <div class="partner-slider__container swiper-container">
+                <div class="swiper-wrapper">
+                    {% for partner in home_widgets.partners %}
+                        <div class="swiper-slide">
+                            <a class="partner" href="{{ partner.link|default('#!') }}">
+                                <img src="{{ partner.image }}"
+                                     alt="{{ partner.name }}"/></a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="partner-slider__pagination"></div>
+        </div>
+    </div>
+</section>

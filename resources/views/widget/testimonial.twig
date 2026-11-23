@@ -1,0 +1,63 @@
+<section class="section overflow-hidden bg-light">
+    <svg class="position-absolute top-0 start-0" viewBox="0 0 100 100"
+         style="z-index: -1; width: 26.3vw; transform: translate(-30%, -30%); color: #F4F4FF">
+        <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+    </svg>
+    <svg class="position-absolute top-50 end-0 text-danger" viewBox="0 0 100 100"
+         style="z-index: -1; width: 12vw; transform: translate(50%, -80%);">
+        <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+    </svg>
+    <svg class="position-absolute top-50 end-0 text-primary" viewBox="0 0 100 100"
+         style="z-index: -1; width: 18vw; transform: translate(85%, -25%);">
+        <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+    </svg>
+    <div class="container">
+        <div class="review-slider">
+            <div class="row g-0">
+                <div class="col-lg-6 mb-30 mb-lg-0">
+                    <div class="section__subtitle text-start"><span>ĐÁNH GIÁ TỪ ĐỐI TÁC</span></div>
+                    <h2 class="section__title text-start mb-0">KHÁCH HÀNG<br>NÓI VỀ HMG</h2>
+                    <div class="review-slider__nav">
+                        <div class="review-slider__prev"><i class="fal fa-arrow-left"></i></div>
+                        <div class="review-slider__next"><i class="fal fa-arrow-right"></i></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="review-slider__body">
+                        <div class="swiper-container review-slider__container">
+                            <div class="swiper-wrapper">
+                                {% for testimonial in home_widgets.testimonials %}
+                                    <div class="swiper-slide">
+                                        <div class="review">
+                                            <div>
+                                                <img class="review__logo" src="{{ testimonial.image }}"
+                                                     alt="{{ testimonial.name }}"/>
+                                            </div>
+                                            <div class="review__content">
+                                                {{ testimonial.sapo|raw }}
+                                            </div>
+                                            <div class="mt-auto">
+                                                <div class="row align-items-center g-3 g-xxl-30">
+                                                    <div class="col-auto">
+                                                        <div class="review__avatar">
+                                                            <img src="{{ testimonial.image_2 }}"
+                                                                 alt="{{ testimonial.name }}"/></div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <div class="review__name">{{ testimonial.name }}</div>
+                                                        <div class="review__pos">{{ testimonial.name_2 }}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-slider__pagination"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

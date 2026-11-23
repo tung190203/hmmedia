@@ -1,0 +1,213 @@
+{% extends "index" %}
+{% block content %}
+
+    <div class="page__content">
+        <!-- main content-->
+        <section class="section bg-light overflow-hidden banner-2">
+            <svg class="banner-2__circle-1" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <svg class="banner-2__circle-2" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <svg class="banner-2__circle-3" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <img class="banner-2__img" src="{{ root_category.banner }}" alt="{{ root_category.name }}">
+            <div class="container">
+                <div class="section__subtitle text-start mb-2">
+                    <span>{{ root_category.name|upper }}</span>
+                </div>
+                <h2 class="section__title text-start mb-0">{{ root_category.name_2|raw }}</h2>
+                <div class="banner-2__desc mt-3 mt-lg-20">
+                    {{ root_category.sapo|raw }}
+                </div>
+                <div class="mt-3 mt-lg-20">
+                    <a class="banner-2__link" href="{{ url_category_service_detail(category) }}">Xem thêm</a>
+                </div>
+            </div>
+        </section>
+        <div id="main_section"></div>
+        <section class="section overflow-hidden">
+            <svg class="position-absolute top-50 start-0 text-danger" viewBox="0 0 100 100"
+                 style="z-index: -1; width: 12vw; transform: translate(-50%, -80%);">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <svg class="position-absolute top-50 start-0 text-primary" viewBox="0 0 100 100"
+                 style="z-index: -1; width: 18vw; transform: translate(-85%, -25%);">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <svg class="position-absolute bottom-0 end-0" viewBox="0 0 100 100"
+                 style="z-index: -1; width: 32vw; transform: translate(25%, 25%); color: #F2F3FF;">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <div class="container">
+                <div class="section__subtitle"><span>{{ root_category.name|upper }}</span></div>
+                <h2 class="section__title">SẢN PHẨM CỦA CHÚNG TÔI</h2>
+                <div class="row g-4 g-xxl-60">
+                    <div class="col-lg-9 order-lg-1">
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="sidebar-tab-0">
+                                <div class="row g-3 g-xl-4 wrap_load_more">
+                                    {% include 'service/service_item' with {'services': all_services} %}
+                                </div>
+                                {% if all_services|length < 1 %}
+                                    <p class="text-danger">Đang cập nhật..!</p>
+                                {% endif %}
+                                {% if all_services.currentPage < all_services.lastPage %}
+                                    <div class="mt-4 mt-xl-40 text-center">
+                                        <a class="n-btn n-btn--light js-load_more" href="#!"
+                                           data-url="{{ route('ajax_load_more') }}" data-page="2"
+                                           data-wrap="sidebar-tab-0"
+                                           data-cat_id="{{ root_category.id }}"
+                                           data-type="service">Load more</a>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            {% for service_group in service_grouped %}
+                                <div class="tab-pane fade" id="sidebar-tab-{{ service_group.category.id }}">
+                                    <div class="row g-3 g-xl-4 wrap_load_more">
+                                        {% include 'service/service_item' with {'services': service_group.services} %}
+                                    </div>
+                                    {% if service_group.services|length < 1 %}
+                                        <p class="text-danger">Đang cập nhật..!</p>
+                                    {% endif %}
+                                    {% if service_group.services|length > 8 %}
+                                        <div class="mt-4 mt-xl-40 text-center">
+                                            <a class="n-btn n-btn--light js-load_more" href="#!"
+                                               data-url="{{ route('ajax_load_more') }}" data-page="2"
+                                               data-wrap="sidebar-tab-{{ service_group.category.id }}"
+                                               data-cat_id="{{ service_group.category.id }}"
+                                               data-type="service">Load more</a>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <ul class="as-menu nav">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#sidebar-tab-0" data-bs-toggle="tab">TẤT CẢ</a>
+                            </li>
+                            {% for service_group in service_grouped %}
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       href="#sidebar-tab-{{ service_group.category.id }}"
+                                       data-bs-toggle="tab">{{ service_group.category.name|upper }}</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {% if not category.hide_bottom %}
+            {% if category_children|length > 2 %}
+                <section class="section overflow-hidden bg-light">
+                    <svg class="position-absolute bottom-0 end-0 text-primary" viewBox="0 0 100 100"
+                         style="z-index: -1; width: 12vw; transform: translate(60%, -35%);">
+                        <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+                    </svg>
+                    <svg class="position-absolute bottom-0 end-0 text-danger" viewBox="0 0 100 100"
+                         style="z-index: -1; width: 18vw; transform: translate(30%, 50%);">
+                        <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+                    </svg>
+                    <div class="container">
+                        <div class="row align-items-center justify-content-between g-30 mb-30 mb-lg-40 mb-xl-60">
+                            <div class="col-auto">
+                                <div class="section__subtitle text-start">
+                                    <span>{{ root_category.name|upper }}</span>
+                                </div>
+                                <h2 class="section__title text-start mb-0">{{ root_category.name_3|raw }}</h2>
+                            </div>
+                            <div class="col-auto">
+                                <a class="n-btn" href="#!" data-bs-toggle="modal"
+                                   data-bs-target=".md-pricing">Yêu cầu báo giá</a></div>
+                        </div>
+                        <div class="research-slider">
+                            <div class="research-slider__container swiper-container">
+                                <div class="swiper-wrapper">
+                                    {% for category_child in category_children %}
+                                        <div class="swiper-slide">
+                                            <a class="research"
+                                               href="{{ url_category_service_detail(category_child) }}">
+                                                <div class="research__frame">
+                                                    <img src="{{ category_child.image }}"
+                                                         alt="{{ category_child.name }}"/>
+                                                </div>
+                                                <div class="research__overlay">
+                                                    <div class="research__title">{{ category_child.name }}</div>
+                                                </div>
+                                                {% if category_child.icon %}
+                                                    <img class="research__icon" src="{{ category_child.icon }}"
+                                                         alt="{{ category_child.name }}"/>
+                                                {% endif %}
+                                            </a>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="research-slider__pagination"></div>
+                        </div>
+                    </div>
+                </section>
+            {% elseif category_children|length > 0 %}
+                <section class="section overflow-hidden bg-light">
+                    <svg class="position-absolute bottom-0 end-0 text-primary" viewBox="0 0 100 100"
+                         style="z-index: -1; width: 12vw; transform: translate(60%, -35%);">
+                        <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+                    </svg>
+                    <svg class="position-absolute bottom-0 end-0 text-danger" viewBox="0 0 100 100"
+                         style="z-index: -1; width: 18vw; transform: translate(30%, 50%);">
+                        <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+                    </svg>
+                    <div class="container">
+                        <div class="row g-30 align-items-center">
+                            <div class="col-lg-7">
+                                <div class="section__subtitle text-start"><span>{{ root_category.name|upper }}</span>
+                                </div>
+                                <h2 class="section__title text-start mb-0">CHÚNG TÔI<br>CUNG CẤP GIẢI PHÁP</h2>
+                                <div class="mt-4 mt-xl-40">
+                                    <a class="n-btn" href="#!" data-bs-toggle="modal"
+                                       data-bs-target=".md-pricing">Yêu cầu báo giá</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                {% for category_child in category_children %}
+                                    <div class="n-media">
+                                        <div class="row g-20 g-xxl-30">
+                                            <div class="col-auto">
+                                                <div class="n-media__icon">
+                                                    <img
+                                                        src="{{ category_child.icon|default('images/icon-globe-design.svg') }}"
+                                                        alt="{{ category_child.name }}"/>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <div class="n-media__title">
+                                                    <a href="{{ url_category_service_detail(category_child) }}">{{ category_child.name }}</a>
+                                                </div>
+                                                <div class="n-media__desc">{{ category_child.sapo|raw }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            {% endif %}
+        {% endif %}
+    </div>
+
+{% endblock %}
+
+{% block css %}
+
+{% endblock %}
+
+{% block script %}
+    <!-- Load application javascript libraries -->
+{% endblock %}

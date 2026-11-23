@@ -1,0 +1,26 @@
+{% if home_widgets.slider|length > 0 %}
+    <div class="banner-slider">
+        <div class="banner-slider__container swiper-container">
+            <div class="swiper-wrapper">
+                {% for widget in home_widgets.slider %}
+                    <div class="swiper-slide">
+                        <div class="banner-slider__frame">
+                            <img src="{{ widget.image }}" alt="{{ widget.name|striptags }}"/></div>
+                        <div class="banner-slider__content">
+                            <div class="banner-slider__title">{{ widget.name|raw }}</div>
+                            <a class="button" href="{{ widget.link }}">Liên hệ</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="banner-slider__nav">
+                <div class="banner-slider__prev">
+                    <img src="{{ asset('images/icon-long-arrow-left.png') }}" alt="arrow left"/>
+                </div>
+                <div class="banner-slider__next">
+                    <img src="{{ asset('images/icon-long-arrow-right.png') }}" alt="arrow right"/></div>
+                <div class="banner-slider__pagination ms-auto"></div>
+            </div>
+        </div>
+    </div>
+{% endif %}

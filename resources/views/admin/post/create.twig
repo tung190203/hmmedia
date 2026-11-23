@@ -1,0 +1,90 @@
+{% extends "admin.index" %}
+
+{% block title %}{{ post.exists ? 'Sửa tin tức' : 'Thêm mới tin tức' }}{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><a href="{{ route('admin_post') }}">Tin tức</a></li>
+    <li class="breadcrumb-item active">{{ post.exists ? 'Sửa tin tức' : 'Thêm mới tin tức' }}</li>
+{% endblock %}
+
+{% import "admin.forms.input" as formview %}
+{% import "admin.forms.button" as button %}
+
+{% block content %}
+
+    <script src="{{ asset('js/ckfinder/ckfinder.js') }}"></script>
+    <script src="{{ asset('js/ckeditor/ckeditor.js') }}"></script>
+    <script src="{{ asset('backend_assets/js/globals.js') }}"></script>
+    <script>CKFinder.config({connectorPath: '/ckfinder/connector'});</script>
+
+    <hr class="mt-0">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="float-right mb-3">
+                        {{ button.button_save() }}
+                        {% if post.exists %}
+                            {{ button.button_preview({'link': route('post_detail', [post.slug, post.id])}) }}
+                            {{ button.button_create({'link': route('admin_post_create')}) }}
+                            {{ button.button_delete({'link': route('admin_post_delete', post.id)}) }}
+                        {% endif %}
+                        {{ button.button_back({'link': route('admin_post')}) }}
+                    </div>
+                </div>
+            </div>
+            <div class="card card-primary">
+                <form action="{{ route('admin_post_save', post) }}" method="post" enctype="multipart/form-data"
+                      class="form-horizontal" id="formDataGrid">
+                    {{ csrf_field() }}
+                    <div class="card-body">
+
+                        {{ formview.input({'label': 'Tên bài viết','name': 'name','value': old('name') ? old('name') : post.name , 'errors': errors}) }}
+                        {{ formview.select({'label': 'Danh mục','name': 'cat_id','name': 'cat_id','options': list_categories, 'errors': errors}) }}
+                        {{ formview.upload({'label': 'Image','id': 'image','name': 'image',
+                            'id_preview': 'image_preview','id_input_image': 'image_input','value':  old('image') ? old('image') : post.image
+                        }) }}
+                        {{ formview.input({'label': 'Ngày đăng','name': 'created_at','value': old('created_at') ? old('created_at') : post.created_at , 'errors': errors, 'attrs': {'readonly': 'readonly'}}) }}
+                        {{ formview.button_switch({'label': 'Duyệt bài','name': 'state','value': post.state|default(1) , 'id': 'state', 'errors': errors}) }}
+                        {# {{ formview.button_switch({'label': 'Nổi bật','name': 'is_hot','value': post.is_hot|default(1) , 'id': 'is_hot', 'errors': errors}) }}#}
+
+                        {{ formview.textarea({'label': 'Mô tả ngắn','name': 'sapo','value': old('sapo') ? old('sapo') : post.sapo , 'errors': errors}) }}
+                        {{ formview.textarea({'label': 'Nội dung chi tiết','name': 'content','value': old('content') ? old('content') : post.content,'id': 'content','editor': true}) }}
+
+                        {{ formview.input({'label': 'Meta title','name': 'meta_title','value': old('meta_title') ? old('meta_title') : post.meta_title , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Meta keywords','name': 'meta_keys','value': old('meta_keys') ? old('meta_keys') : post.meta_keys , 'errors': errors}) }}
+                        {{ formview.textarea({'label': 'Meta description','name': 'meta_des','value': old('meta_des') ? old('meta_des') : post.meta_des , 'errors': errors}) }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" type="text/css"
+          href="{{ asset('backend_assets/vendor/daterangepicker/daterangepicker.css') }}">
+{% endblock %}
+{% block script_libs %}
+    <script src="{{ asset('backend_assets/vendor/moment/moment.min.js') }}"></script>
+    <script src="{{ asset('backend_assets/vendor/daterangepicker/daterangepicker.js') }}"></script>
+{% endblock %}
+{% block script %}
+    <script>
+        let current_date = "{% if post.exists %} {{ post.created_at|date('Y-m-d H:i') }}{% else %}{{ "now"|date('Y-m-d H:i') }}{% endif %}";
+        $('#created_at').daterangepicker({
+            "singleDatePicker": true,
+            "showDropdowns": true,
+            "minYear": 2022,
+            "showWeekNumbers": true,
+            "timePicker": true,
+            "linkedCalendars": false,
+            "timePicker24Hour": true,
+            "showCustomRangeLabel": false,
+            "startDate": current_date,
+            locale: {
+                format: 'YYYY-MM-DD HH:mm'
+            }
+        });
+    </script>
+{% endblock %}

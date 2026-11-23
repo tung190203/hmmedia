@@ -1,0 +1,58 @@
+{% extends "admin.index" %}
+
+{% block title %}{{ feedback.exists ? 'Sửa feedback' : 'Thêm mới feedback' }}{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><a href="{{ route('admin_feedback') }}">Feedback</a></li>
+    <li class="breadcrumb-item active">{{ feedback.exists ? 'Sửa feedback' : 'Thêm mới feedback' }}</li>
+{% endblock %}
+
+{% import "admin.forms.input" as formview %}
+{% import "admin.forms.button" as button %}
+
+{% block content %}
+
+    <hr class="mt-0">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="float-right mb-3">
+                        {{ button.button_save() }}
+                        {% if feedback.exists %}
+                            {#{{ button.button_create({'link': route('admin_post_create')}) }}#}
+                            {{ button.button_delete({'link': route('admin_feedback_delete', feedback.id)}) }}
+                        {% endif %}
+                        {{ button.button_back({'link': route('admin_feedback')}) }}
+                    </div>
+                </div>
+            </div>
+            <div class="card card-primary">
+                <form action="{{ route('admin_feedback_save', feedback) }}" method="post" enctype="multipart/form-data"
+                      class="form-horizontal" id="formDataGrid">
+                    {{ csrf_field() }}
+                    <div class="card-body">
+
+                        {{ formview.input({'label': 'Họ và tên','name': 'name','value': old('name') ? old('name') : feedback.name , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Tên công ty/dịch vụ','name': 'subject','value': old('subject') ? old('subject') : feedback.subject , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Email','name': 'email','value': old('email') ? old('email') : feedback.email , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Địa chỉ','name': 'address','value': old('address') ? old('address') : feedback.address , 'errors': errors}) }}
+                        <div class="form-group row">
+                            <label class="col-sm-3 col-form-label">
+                                Ngày liên hệ
+                            </label>
+                            <div class="col-sm-9">
+                                <b>{{ feedback.created_at|date('\\N\\g\\à\\y d \\T\\h\\á\\n\\g m \\n\\ă\\mY') }}</b>
+                            </div>
+                        </div>
+                        {{ formview.textarea({'label': 'Nội dung phản hồi','name': 'content','value': old('content') ? old('content') : feedback.content , 'errors': errors}) }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block script %}
+
+{% endblock %}

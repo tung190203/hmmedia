@@ -1,0 +1,23 @@
+<section class="section pb-0">
+    <h2 class="section__title text-start mb-30">DỊCH VỤ KHÁC</h2>
+    <div class="row g-3 g-lg-4">
+        {% for category_other in category_others %}
+            <div class="col-6 col-lg-4">
+                <div class="news">
+                    <a class="news__frame"
+                       href="{{ url_category_service_detail(category_other) }}">
+                        <img src="{{ category_other.image }}" alt="{{ category_other.name }}"/></a>
+                    <div class="news__info">
+                        {{ category_other.created_at|date('d.m.Y') }}
+                    </div>
+                    <h3 class="news__title">
+                        <a href="{{ url_category_service_detail(category_other) }}">{{ category_other.name }}</a>
+                    </h3>
+                    <a class="news__link"
+                       href="{{ url_category_service_detail(category_other) }}">Đọc
+                        thêm<i class="fal fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>

@@ -1,0 +1,16 @@
+{% for post in posts %}
+    <div class="col-6 col-lg-4">
+        <div class="news">
+            <a class="news__frame" href="{{ url_post(post) }}">
+                <img src="{{ post.image }}" alt="{{ post.name }}"/></a>
+            <div class="news__info">
+                <a href="{{ url_post(post) }}">{{ post.category.name }}</a>&nbsp;|&nbsp;
+                {{ post.created_at|date('d.m.Y') }}
+            </div>
+            <h3 class="news__title">
+                <a href="{{ url_post(post) }}">{{ post.name }}</a>
+            </h3>
+            <a class="news__link" href="{{ url_post(post) }}">Đọc thêm<i class="fal fa-arrow-right ms-2"></i></a>
+        </div>
+    </div>
+{% endfor %}

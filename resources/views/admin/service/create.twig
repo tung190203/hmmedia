@@ -1,0 +1,70 @@
+{% extends "admin.index" %}
+
+{% block title %}{{ service.exists ? 'Sửa service' : 'Thêm mới service' }}{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><a href="{{ route('admin_service') }}">Service</a></li>
+    <li class="breadcrumb-item active">{{ service.exists ? 'Sửa service' : 'Thêm mới service' }}</li>
+{% endblock %}
+
+{% import "admin.forms.input" as formview %}
+{% import "admin.forms.button" as button %}
+
+{% block content %}
+
+    <script src="{{ asset('js/ckfinder/ckfinder.js') }}"></script>
+    <script src="{{ asset('js/ckeditor/ckeditor.js') }}"></script>
+    <script src="{{ asset('backend_assets/js/globals.js') }}"></script>
+    <script>CKFinder.config({connectorPath: '/ckfinder/connector'});</script>
+
+    <hr class="mt-0">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="float-right mb-3">
+                        {{ button.button_save() }}
+                        {% if service.exists %}
+                            {{ button.button_preview({'link': route('service_detail', [service.slug, service.id])}) }}
+                            {{ button.button_create({'link': route('admin_service_create')}) }}
+                            {{ button.button_delete({'link': route('admin_service_delete', service.id)}) }}
+                        {% endif %}
+                        {{ button.button_back({'link': route('admin_service')}) }}
+                    </div>
+                </div>
+            </div>
+            <div class="card card-primary">
+                <form action="{{ route('admin_service_save', service) }}" method="post" enctype="multipart/form-data"
+                      class="form-horizontal" id="formDataGrid">
+                    {{ csrf_field() }}
+                    <div class="card-body">
+
+                        {{ formview.input({'label': 'Tên dịch vụ','name': 'name','value': old('name') ? old('name') : service.name , 'errors': errors}) }}
+                        {{ formview.select({'label': 'Danh mục','name': 'cat_id','name': 'cat_id','options': list_categories, 'errors': errors}) }}
+                        {{ formview.upload({'label': 'Image','id': 'image','name': 'image',
+                            'id_preview': 'image_preview','id_input_image': 'image_input','value':  old('image') ? old('image') : service.image
+                        }) }}
+                        {{ formview.upload({'label': 'Image Popup','id': 'image_popup','name': 'image_popup',
+                            'id_preview': 'image_popup_preview','id_input_image': 'image_popup_input','value':  old('image_popup') ? old('image_popup') : service.image_popup
+                        }) }}
+                        {{ formview.input({'label': 'Video ID','name': 'video_id','value': old('video_id') ? old('video_id') : service.video_id , 'errors': errors}) }}
+                        {{ formview.input({'label': 'URL','name': 'url','value': old('url') ? old('url') : service.url , 'errors': errors}) }}
+                        {{ formview.button_switch({'label': 'Duyệt bài','name': 'state','value': service.state|default(1) , 'id': 'state', 'errors': errors}) }}
+                        {{ formview.button_switch({'label': 'Nổi bật','name': 'is_hot','value': service.is_hot|default(1) , 'id': 'is_hot', 'errors': errors}) }}
+
+                        {#  {{ formview.textarea({'label': 'Mô tả ngắn','name': 'sapo','value': old('sapo') ? old('sapo') : service.sapo , 'errors': errors}) }} #}
+                        {{ formview.textarea({'label': 'Nội dung chi tiết','name': 'content','value': old('content') ? old('content') : service.content,'id': 'content','editor': true}) }}
+
+                        {{ formview.input({'label': 'Meta title','name': 'meta_title','value': old('meta_title') ? old('meta_title') : service.meta_title , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Meta keywords','name': 'meta_keys','value': old('meta_keys') ? old('meta_keys') : service.meta_keys , 'errors': errors}) }}
+                        {{ formview.textarea({'label': 'Meta description','name': 'meta_des','value': old('meta_des') ? old('meta_des') : service.meta_des , 'errors': errors}) }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block script %}
+
+{% endblock %}

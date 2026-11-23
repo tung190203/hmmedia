@@ -1,0 +1,40 @@
+<thead>
+<tr>
+    <th style="width: 5px;">
+        <div class="icheck-primary">
+            <input type="checkbox" class="checkall" id="admin_feedback1">
+            <label for="admin_feedback1"></label>
+        </div>
+    </th>
+    <th width="15%">Họ và tên</th>
+    <th width="15%">Tên công ty/dịch vụ</th>
+    <th width="15%">Phone/Email</th>
+    <th width="40%">Nội dung liên hệ</th>
+    <th nowrap="nowrap">Ngày gửi</th>
+</tr>
+</thead>
+<tbody>
+{% for fb in feedback %}
+    <tr id="fb-{{ fb.id }}" style="height: auto;" class="{% if fb.state == 0 %}not-seen{% endif %}">
+        <td>
+            <div class="icheck-primary">
+                <input type="checkbox" class="checker chk" id="fb_{{ fb.id }}" value="{{ fb.id }}">
+                <label for="fb_{{ fb.id }}"></label>
+            </div>
+        </td>
+        <td class="name">
+            <a href="{{ route('admin_feedback_edit', fb) }}">{{ fb.name|raw }}</a>
+        </td>
+        <td>{{ fb.subject|default('Liên hệ') }}</td>
+        <td>{{ fb.phone|default(fb.email) }}</td>
+        <td>{{ str_limit(fb.content|raw, 100) }}</td>
+        <td>{{ fb.created_at }}</td>
+    </tr>
+{% endfor %}
+</tbody>
+
+<style>
+    .not-seen {
+        font-weight: bold;
+    }
+</style>

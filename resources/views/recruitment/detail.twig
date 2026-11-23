@@ -1,0 +1,155 @@
+{% extends "index" %}
+{% block content %}
+
+    <div class="page__content">
+        <!-- main content-->
+        <section class="section overflow-hidden">
+            <svg class="position-absolute top-0 start-0" viewBox="0 0 100 100"
+                 style="z-index: -1; width: 30vw; transform: translate(-30%, -55%); color:#D2D3F9;">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <svg class="position-absolute top-0 start-0" viewBox="0 0 100 100"
+                 style="z-index: -1; width: 13.6vw; transform: translate(70%, 8%); color:#F5C1C3">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <div class="container">
+                <div class="row g-30 g-xxl-60">
+                    <div class="col-lg-8 col-xl-9">
+                        <div class="mb-4">
+                            <ol class="breadcrumb text-danger">
+                                <li class="breadcrumb-item">
+                                    <a class="link-unstyled" href="{{ route('home_page') }}">Trang chủ</a>
+                                </li>
+                                <li class="breadcrumb-item">
+                                    <a class="link-unstyled"
+                                       href="{{ url_category(category) }}">{{ category.name|upper }}</a>
+                                </li>
+                                <li class="breadcrumb-item active">{{ recruitment.name|upper }}</li>
+                            </ol>
+                        </div>
+                        <article class="post">
+                            <h1 class="post__title">{{ recruitment.name|upper }}</h1>
+                            <div class="row g-3 mt-lg-40 mt-xl-60">
+                                <div class="col-6 col-xl-3">
+                                    <div class="job-info">
+                                        <div class="job-info__label">Yêu cầu kinh nghiệm</div>
+                                        <div class="job-info__content">{{ recruitment.experience_required }}</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-xl-3">
+                                    <div class="job-info">
+                                        <div class="job-info__label">Mức lương</div>
+                                        <div class="job-info__content">{{ recruitment.salary|default('Thỏa thuận') }}</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-xl-3">
+                                    <div class="job-info">
+                                        <div class="job-info__label">Hình thức làm việc</div>
+                                        <div class="job-info__content">{{ recruitment.working_type }}</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-xl-3">
+                                    <div class="job-info">
+                                        <div class="job-info__label">Địa điểm làm việc</div>
+                                        <div class="job-info__content">{{ recruitment.working_location }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <h2 class="post__subtitle">Mô tả công việc</h2>
+                            <div class="post__content">
+                                {{ recruitment.description|raw }}
+                            </div>
+                            <h2 class="post__subtitle">Kinh nghiệm & Kỹ năng</h2>
+                            <div class="post__content">
+                                {{ recruitment.job_requirement|raw }}
+                            </div>
+                            <h2 class="post__subtitle">Quyền lợi</h2>
+                            <div class="post__content">
+                                {{ recruitment.benefit|raw }}
+                            </div>
+                            <h2 class="post__subtitle">Nộp đơn ứng tuyển</h2>
+                            <form class="recruit-form" action="#!" enctype="multipart/form-data">
+                                <div class="row gx-30 gy-20">
+                                    <div class="col-lg-6">
+                                        <input class="form-control" type="text" placeholder="Họ và tên*" name="name"
+                                               required>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <input class="form-control" type="text" placeholder="Số điện thoại*"
+                                               name="phone" required>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <input class="form-control" type="email" placeholder="Địa chỉ email*"
+                                               name="email" required>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <select class="form-select" name="profession_id">
+                                            {{ options.profession|raw }}
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <textarea class="form-control" rows="5" placeholder="Thư ứng tuyển"
+                                                  name="content"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="file-input js-file">
+                                            <input class="js-file-input" type="file" id="cv_file"
+                                                   data-target="#avatar-preview"/>
+                                            <span
+                                                class="file-input__btn">Click để tải lên CV/Sơ yếu lý lịch của bạn</span>
+                                            <span
+                                                class="file-input__text js-file-text">Chấp nhận file .pdf, .doc, .docx</span>
+                                        </label>
+                                    </div>
+                                    <div class="col-12">
+                                        <p class="ajax-response mb-0"></p>
+                                    </div>
+                                    <div class="col-12 text-center pt-2 pt-lg-20">
+                                        <button class="n-btn n-btn--md js-btn-recruitment-save"
+                                                data-url="{{ route('application') }}" type="button">Nộp đơn ứng tuyển
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </article>
+                    </div>
+                    <div class="col-lg-4 col-xl-3 floating-container position-relative">
+                        <div class="floating" data-top="100">
+                            <section class="recent-posts">
+                                <h2 class="recent-posts__title">Công việc tương tự</h2>
+                                {% for recruitment_other in recruitment_others %}
+                                    <div class="mt-4">
+                                        <div class="recruit-2">
+                                            <h3 class="recruit-2__title">
+                                                <a href="{{ url_recruitment(recruitment_other) }}">{{ recruitment_other.name }}</a>
+                                            </h3>
+                                            <div class="d-flex flex-wrap">
+                                                <div class="recruit-2__info">
+                                                    <i class="fas fa-fw fa-map-marker-alt me-2"></i>
+                                                    {{ recruitment_other.working_location }}
+                                                </div>
+                                                <div class="recruit-2__info">
+                                                    <i class="fas fa-fw fa-clock me-2"></i>
+                                                    {{ recruitment_other.working_type }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+{% endblock %}
+
+{% block css %}
+    <!-- Load extra css -->
+{% endblock %}
+
+{% block script %}
+    <!-- Load application javascript libraries -->
+{% endblock %}

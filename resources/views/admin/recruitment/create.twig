@@ -1,0 +1,93 @@
+{% extends "admin.index" %}
+
+{% block title %}{{ recruitment.exists ? 'Sửa recruitment' : 'Thêm mới recruitment' }}{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><a href="{{ route('admin_recruitment') }}">Recruitment</a></li>
+    <li class="breadcrumb-item active">{{ recruitment.exists ? 'Sửa recruitment' : 'Thêm mới recruitment' }}</li>
+{% endblock %}
+
+{% import "admin.forms.input" as formview %}
+{% import "admin.forms.button" as button %}
+
+{% block content %}
+
+    <script src="{{ asset('js/ckfinder/ckfinder.js') }}"></script>
+    <script src="{{ asset('js/ckeditor/ckeditor.js') }}"></script>
+    <script src="{{ asset('backend_assets/js/globals.js') }}"></script>
+    <script>CKFinder.config({connectorPath: '/ckfinder/connector'});</script>
+
+    <hr class="mt-0">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="float-right mb-3">
+                        {{ button.button_save() }}
+                        {% if recruitment.exists %}
+                            {{ button.button_preview({'link': route('recruitment_detail', [recruitment.slug, recruitment.id])}) }}
+                            {{ button.button_create({'link': route('admin_recruitment_create')}) }}
+                            {{ button.button_delete({'link': route('admin_recruitment_delete', recruitment.id)}) }}
+                        {% endif %}
+                        {{ button.button_back({'link': route('admin_recruitment')}) }}
+                    </div>
+                </div>
+            </div>
+            <div class="card card-primary">
+                <form action="{{ route('admin_recruitment_save', recruitment) }}" method="post"
+                      enctype="multipart/form-data"
+                      class="form-horizontal" id="formDataGrid">
+                    {{ csrf_field() }}
+                    <div class="card-body">
+
+                        {{ formview.input({'label': 'Tiêu đề','name': 'name','value': old('name') ? old('name') : recruitment.name , 'errors': errors}) }}
+                        {{ formview.select({'label': 'Danh mục','name': 'cat_id','name': 'cat_id','options': options.category, 'errors': errors}) }}
+                        {{ formview.input({'label': 'Yêu cầu kinh nghiệm','name': 'experience_required','value': old('experience_required') ? old('experience_required') : recruitment.experience_required , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Hình thức làm việc','name': 'working_type','value': old('working_type') ? old('working_type') : recruitment.working_type , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Địa điểm làm việc','name': 'working_location','value': old('working_location') ? old('working_location') : recruitment.working_location , 'errors': errors}) }}
+                        {{ formview.upload({'label': 'Image','id': 'image','name': 'image',
+                            'id_preview': 'image_preview','id_input_image': 'image_input','value':  old('image') ? old('image') : recruitment.image
+                        }) }}
+                        {{ formview.input({'label': 'Số lượng','name': 'quantity','value': old('quantity') ? old('quantity') : recruitment.quantity , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Mức lương','name': 'salary','value': old('salary') ? old('salary') : recruitment.salary , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Hạn nộp hồ sơ','name': 'date_expired','value': old('date_expired') ? old('date_expired') : event.date_expired|date('d/m/Y') , 'attrs': {'readonly': 'readonly'},  'errors': errors}) }}
+                        {{ formview.button_switch({'label': 'Duyệt bài','name': 'state','value': recruitment.state|default(1) , 'id': 'state', 'errors': errors}) }}
+                        {# {{ formview.button_switch({'label': 'Nổi bật','name': 'is_hot','value': recruitment.is_hot|default(1) , 'id': 'is_hot', 'errors': errors}) }} #}
+
+                        {{ formview.textarea({'label': 'Mô tả công việc','name': 'description','value': old('description') ? old('description') : recruitment.description,'id': 'description','editor': true}) }}
+                        {{ formview.textarea({'label': 'Yêu cầu công việc','name': 'job_requirement','value': old('job_requirement') ? old('job_requirement') : recruitment.job_requirement,'id': 'job_requirement','editor': true}) }}
+                        {{ formview.textarea({'label': 'Quyền lợi','name': 'benefit','value': old('benefit') ? old('benefit') : recruitment.benefit,'id': 'benefit','editor': true}) }}
+
+                        {{ formview.input({'label': 'Meta title','name': 'meta_title','value': old('meta_title') ? old('meta_title') : recruitment.meta_title , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Meta keywords','name': 'meta_keys','value': old('meta_keys') ? old('meta_keys') : recruitment.meta_keys , 'errors': errors}) }}
+                        {{ formview.textarea({'label': 'Meta description','name': 'meta_des','value': old('meta_des') ? old('meta_des') : recruitment.meta_des , 'errors': errors}) }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block script %}
+
+    <script type="text/javascript" src="{{ asset('backend_assets/vendor/moment/moment.min.js') }}"></script>
+    <script type="text/javascript"
+            src="{{ asset('backend_assets/vendor/daterangepicker/daterangepicker.min.js') }}"></script>
+
+    <script>
+        $('input[name="date_expired"]').daterangepicker(
+            {
+                singleDatePicker: true,
+                locale: {
+                    format: 'DD/MM/YYYY'
+                }
+            }
+        );
+    </script>
+
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" type="text/css"
+          href="{{ asset('backend_assets/vendor/daterangepicker/daterangepicker.css') }}"/>
+{% endblock %}

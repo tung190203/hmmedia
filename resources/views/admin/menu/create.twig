@@ -1,0 +1,60 @@
+{% extends "admin.index" %}
+
+{% block title %}{{ menu.exists ? 'Sửa menu' : 'Thêm mới menu' }}{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><a href="{{ route('admin_menu') }}">Menu</a></li>
+    <li class="breadcrumb-item active">{{ menu.exists ? 'Sửa menu' : 'Thêm mới menu' }}</li>
+{% endblock %}
+
+{% import "admin.forms.input" as formview %}
+{% import "admin.forms.button" as button %}
+
+{% block content %}
+    <hr class="mt-0">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="float-right mb-3">
+                        {{ button.button_save() }}
+                        {% if menu.exists %}
+                            {{ button.button_create({'link': route('admin_menu_create')}) }}
+                            {{ button.button_delete({'link': route('admin_menu_delete', menu.id)}) }}
+                        {% endif %}
+                        {{ button.button_back({'link': route('admin_menu')}) }}
+                    </div>
+                </div>
+            </div>
+            <div class="card card-primary">
+                <form action="{{ route('admin_menu_save', menu) }}" method="post" enctype="multipart/form-data"
+                      class="form-horizontal" id="formDataGrid">
+                    {{ csrf_field() }}
+                    <div class="card-body">
+                        {{ formview.input({'label': 'Tiêu đề menu','name': 'name','value': old('name') ? old('name') : menu.name , 'errors': errors}) }}
+                        {{ formview.select({'label': 'Menu cha','name': 'parent_id','text_root': '__ROOT__','options': option_menu, 'errors': errors}) }}
+{#                        {{ formview.select({'label': '[1]. Trang','name': 'page_id','text_root': '__ROOT__','options': option_pages, 'errors': errors}) }}#}
+                        {{ formview.select({'label': '[2]. Danh mục','name': 'cat_id','text_root': '__ROOT__','options': option_categories, 'errors': errors}) }}
+                        {{ formview.input({'label': '[3]. URL','name': 'custom_link','value': old('custom_link') ? old('custom_link') : menu.custom_link , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Sắp sếp','name': 'order_no','value': old('order_no') ? old('order_no') : menu.order_no|default(999999) , 'errors': errors}) }}
+                        {{ formview.button_switch({'label': 'Mở trong tab mới','name': 'open_in_new_tab','value': menu.open_in_new_tab|default(0) , 'id': 'open_in_new_tab', 'errors': errors}) }}
+                        {{ formview.button_switch({'label': 'Hiển thị','name': 'state','value': menu.state|default(1) , 'id': 'state', 'errors': errors}) }}
+                        {#                        {{ formview.button_switch({'label': 'Mega menu','name': 'is_mega','value': menu.is_mega|default(0) , 'id': 'is_mega', 'errors': errors}) }}#}
+                    </div>
+                    <div class="card-footer">
+                        <div class="row">
+                            <div class="col-sm-3"></div>
+                            <div class="col-sm-9">
+                                <button type="submit" class="btn btn-primary">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block script %}
+
+{% endblock %}

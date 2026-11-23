@@ -1,0 +1,243 @@
+{% extends "index" %}
+{% block content %}
+
+	<div id='hmg_page' page_name="{{data.page_content_twig}}">
+		{% if data.page_style == 1 %}
+			<div class="page__content">
+				<!-- main content-->
+				<section class="section overflow-hidden">
+					<svg class="position-absolute top-0 start-0" viewbox="0 0 100 100" style="z-index: -1; width: 30vw; transform: translate(-30%, -55%); color:#D2D3F9;">
+						<circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+					</svg>
+					<svg class="position-absolute top-0 start-0" viewbox="0 0 100 100" style="z-index: -1; width: 13.6vw; transform: translate(70%, 8%); color:#F5C1C3">
+						<circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+					</svg>
+					<div class="container">
+						<div class="row g-30 g-xxl-60">
+							<div class="col-12">
+								<div class="mb-4">
+									<ol class="breadcrumb text-danger">
+										<li class="breadcrumb-item">
+											<a class="link-unstyled" href="{{ route('home_page') }}">Trang chủ</a>
+										</li>
+										<li class="breadcrumb-item">
+											<a class="link-unstyled" href="{{ data.page_url }}">{{ data.page_title }}</a>
+										</li>
+									</ol>
+								</div>
+								<article class="post">
+									<h1 class="post__title">{{ data.page_title }}</h1>
+									<div class="post__content fix-responsive">
+										{% include "page."~data.page_content_twig %}
+									</div>
+
+								</article>
+
+							</div>
+
+						</div>
+					</div>
+				</section>
+			</div>
+		{% else %}
+			<div class="page__content">
+				<!-- main content-->
+				<section class="section bg-light overflow-hidden banner-2 hmg_page_style_2">
+					<svg class="banner-2__circle-1" viewBox="0 0 100 100">
+						<circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+					</svg>
+					<svg class="banner-2__circle-2" viewBox="0 0 100 100">
+						<circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+					</svg>
+					<svg class="banner-2__circle-3" viewBox="0 0 100 100">
+						<circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+					</svg>
+					{% set data_display = {
+						name        : data.page_title,
+						name_2      : data.page_title,
+						sapo: '...',
+						banner: '/uploads/images/categories/vr-360.png'
+					} %}
+					{# <img class="banner-2__img" src="{{ data_display.banner }}" alt="{{ data_display.name }}"> #}
+					<div class="container">
+						<div class="section__subtitle text-start mb-2 d-none">
+							<span>{{ data_display.name|upper }}</span>
+						</div>
+						<h2 class="section__title text-start mb-0">{{ data_display.name_2|raw }}</h2>
+						<ol class="breadcrumb text-danger pt-3">
+							<li class="breadcrumb-item">
+								<a class="link-unstyled" href="{{ route('home_page') }}">Trang chủ</a>
+							</li>
+							<li class="breadcrumb-item">
+								<a class="link-unstyled" href="{{ data.page_url }}">{{ data.page_title }}</a>
+							</li>
+						</ol>
+						
+					</div>
+				</section>
+				<div id="main_section"></div>
+				<section class="section overflow-hidden pt-5 pb-5">
+					
+					{% include "page."~data.page_content_twig %}
+					
+				</section>
+			</div>	
+		{% endif %}
+	</div>
+	
+	
+{% endblock %}
+
+{% block css %}
+	<!-- Load extra css -->
+	<style>
+		.corporate_personnel_list .inner {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			border-color: #ccc !important;
+			padding-left: 30px;
+    		padding-right: 30px;
+			background: transparent !important;
+		}
+		.corporate_personnel_list .inner .name{
+			color:#343693;
+		}
+		.corporate_personnel_list .inner .name,
+		.corporate_personnel_list .inner .position {
+			height: 30px;
+			justify-content: center;
+			display: flex;
+			flex-direction: column;
+		}
+		.corporate_personnel_list .inner .avatar {
+			background-size: cover;			
+			background-repeat: no-repeat;
+			background-position: center center;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			border-radius: 50%;
+			
+		}
+		.corporate_personnel_list .box:nth-child(odd) .avatar{
+			background-color:#D2D3F9;
+		}
+		.corporate_personnel_list .box:nth-child(even) .avatar {
+			background-color:#F5C1C3;
+		}
+		.corporate_personnel_list .inner .avatar img{
+			background:;
+			height:100% !important;
+		}
+		.corporate_personnel_list .inner .position {
+			line-height: 20px;
+			height: 45px;
+			/* background: tan; */
+			justify-content: start;
+		}
+		.div-capacity-profiles{
+                    
+		}
+		.div-capacity-profiles .sub-com{
+			
+		}
+		.div-capacity-profiles .sub-com .div-left{
+			text-align:center;
+			min-height:100px;
+		}
+		.div-capacity-profiles .sub-com .div-right .text{
+			text-align: justify;
+		}
+		.div-capacity-profiles .sub-com > .row{
+			border-bottom:1px solid #ccc;
+		}
+		.div-capacity-profiles .sub-com .hmg-logo{
+			max-height:250px;
+			width:100%;
+			max-width:160px;
+		}
+		.div-capacity-profiles .download-btn a.n-btn{
+			border-style:solid;
+			border-width:2px;
+		}
+		.div-capacity-profiles .hm-download-btn{
+			background-color:#343693;
+			border-color:#343693;
+		}
+		.div-capacity-profiles .vrplus-download-btn{
+			border-color:#d72128;
+		}
+		.div-capacity-profiles .vrplus-download-btn.btn-1{
+			background-color:#d72128;
+			
+		}
+		.div-capacity-profiles .vrplus-download-btn.btn-2{
+			background-color:#fff;
+			color:#d72128;
+		}
+		section.hmg_page_style_2{
+			max-height: 200px; 
+			/* border: 2px solid; */
+			padding: 0 !important;
+			min-height: unset;
+		}
+		{# // Small devices (landscape phones, 576px and up) #}
+		@media(min-width: 576px) {
+			.corporate_personnel_list .inner{
+				padding-left: unset;
+    		padding-right: unset;
+			}
+		}
+
+		{# // Medium devices (tablets, 768px and up) #}
+		@media(min-width: 768px) {
+			.corporate_personnel_list .inner .avatar {
+				
+			}
+			.div-capacity-profiles .sub-com .div-left{
+				text-align:center;
+			}
+			.div-capacity-profiles .sub-com .hmg-logo{
+				max-height:-webkit-fill-available;
+			}
+		}
+
+		{# // Large devices (desktops, 992px and up) #}
+		@media(min-width: 992px) {
+			
+		}
+
+		{# // X-Large devices (large desktops, 1200px and up) #}
+		@media(min-width: 1200px) {
+			.corporate_personnel_list .inner .avatar {
+				
+				
+			}
+		}
+
+		{# // XX-Large devices (larger desktops, 1400px and up) #}
+		@media(min-width: 1400px) {
+			
+		}
+	</style>
+
+{% endblock %}
+
+{% block script %}
+	<script>
+		
+		document.addEventListener("DOMContentLoaded", (event) => {
+			
+			if(typeof page_loader_script == 'function') {
+				page_loader_script();
+			}
+			
+
+			{% if data.page_content_twig == 'corporate_personnel' %}
+				
+			{% endif %}
+		});
+	</script>
+	<!-- Load application javascript libraries -->
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "index" %}
+{% block content %}
+
+    <div class="page__content">
+        <!-- main content-->
+        <div class="container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a class="link-unstyled" href="{{ route('home_page') }}">Trang chủ</a></li>
+                <li class="breadcrumb-item active">Sản phẩm đã xem</li>
+            </ol>
+            <div class="grid-2 mb-50">
+                <div class="grid-2__main grid-2__main--custom">
+                    <section class="section-4">
+                        <div class="section-4__header">
+                            <h2 class="section-4__title">Sản phẩm đã xem</h2>
+                        </div>
+                    </section>
+                    {% if viewed_products|length < 1 %}
+                        <p class="text-danger mt-3">Không có sản phẩm</p>
+                    {% endif %}
+                    <div class="pd-grid-4">
+                        {% for product in viewed_products %}
+                            <div class="pd-grid-4__col">
+                                {% include 'product/product_item' with {'style': 'style_1'} %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {% include 'member/aside' %}
+
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block css %}
+
+{% endblock %}
+
+{% block script %}
+
+{% endblock %}

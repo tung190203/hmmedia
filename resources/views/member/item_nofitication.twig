@@ -1,0 +1,19 @@
+<tr>
+    <td data-label="Thời gian">
+        {{ notification.created_at|date('d/m/Y') }}</td>
+    <td data-label="">
+        <img class="acc-notification__icon"
+             src="{{ asset('images/icon-notification-' ~ notification.type ~ '.png') }}"
+             alt="icon notification"
+             style="min-width: 40px;">
+    </td>
+    <td class="text-12" data-label="Nội dung">
+        {{ notification.content }}
+    </td>
+    <td data-label="">
+        <a class="text-danger js-delete-notification"
+           data-url="{{ route('member_delete_notification') }}"
+           data-id="{{ notification.id }}"
+           href="#!">Xoá</a>
+    </td>
+</tr>

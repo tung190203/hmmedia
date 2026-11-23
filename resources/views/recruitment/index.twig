@@ -1,0 +1,83 @@
+{% extends "index" %}
+{% block content %}
+
+    <div class="page__content">
+        <!-- main content-->
+        <section class="section bg-light overflow-hidden banner-3">
+            <svg class="banner-3__circle-1" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <svg class="banner-3__circle-2" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <svg class="banner-3__circle-3" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="50" fill="currentColor"></circle>
+            </svg>
+            <div class="container">
+                <h2 class="section__title text-start mb-0">{{ category.name }}</h2>
+                <div class="mt-2 mt-md-3 mt-xl-20">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a class="link-unstyled" href="{{ route('home_page') }}">Trang chủ</a></li>
+                        <li class="breadcrumb-item active">{{ category.name }}</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                {% for recruitment in recruitments %}
+                    <div class="recruit">
+                        <div class="row align-items-center">
+                            <div class="col-sm mb-3 mb-sm-0">
+                                <h3 class="recruit__title">
+                                    <a href="{{ url_recruitment(recruitment) }}">
+                                        {{ recruitment.name }}
+                                    </a>
+                                </h3>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <div class="recruit__info">
+                                        {% if recruitment.quantity %}
+                                            <i class="fas fa-fw fa-check-circle me-2 text-success"></i>
+                                            Đang tuyển
+                                        {% else %}
+                                            <i class="fas fa-fw fa-times-circle me-2 text-warning"></i>
+                                            Ngưng tuyển
+                                        {% endif %}
+                                    </div>
+                                    <div class="recruit__info">
+                                        <i class="fas fa-fw fa-map-marker-alt me-2"></i>
+                                        {{ recruitment.working_location }}
+                                    </div>
+                                    <div class="recruit__info">
+                                        <i class="fas fa-fw fa-clock me-2"></i>
+                                        {{ recruitment.working_type }}
+                                    </div>
+                                    <div class="recruit__info">
+                                        <i class="fas fa-fw fa-usd-circle me-2"></i>
+                                        {{ recruitment.salary|default('Thỏa thuận') }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-auto">
+                                <a class="n-btn" href="{{ url_recruitment(recruitment) }}">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+                <nav class="d-flex justify-content-center mt-4 mt-lg-30 mt-xl-60">
+                    {{ recruitments.links()|raw }}
+                </nav>
+            </div>
+        </section>
+    </div>
+
+{% endblock %}
+
+{% block css %}
+
+{% endblock %}
+
+{% block script %}
+    <!-- Load application javascript libraries -->
+{% endblock %}

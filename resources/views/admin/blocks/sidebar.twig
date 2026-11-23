@@ -1,0 +1,251 @@
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a href="{{ route('home_admin') }}" class="brand-link">
+        <img src="{{ auth_user().avatar|default('backend_assets/images/logo.png') }}" alt="AdminLTE Logo"
+             class="brand-image img-circle elevation-3"
+             style="opacity: .8">
+        <span class="brand-text font-weight-light">{{ config('cms.name') }}</span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <!-- Sidebar Menu -->
+        <nav class="mt-2">
+            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu"
+                data-accordion="false">
+                <li class="nav-header">QUẢN LÝ NỘI DUNG</li>
+                {% if can('category') %}
+                    <li class="nav-item">
+                        <a href="{{ route('admin_category') }}"
+                           class="nav-link {{ selectedMainMenu == 'category' ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-th"></i>
+                            <p>Quản lý danh mục</p>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if can('post') %}
+                    <li class="nav-item">
+                        <a href="{{ route('admin_post') }}"
+                           class="nav-link {{ selectedMainMenu == 'post' ? 'active' : '' }}">
+                            <i class="nav-icon far fa-newspaper"></i>
+                            <p>Quản lý tin tức</p>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if can('service') %}
+                    <li class="nav-item">
+                        <a href="{{ route('admin_service') }}"
+                           class="nav-link {{ selectedMainMenu == 'service' ? 'active' : '' }}">
+                            <i class="nav-icon far fa-building"></i>
+                            <p>Quản lý dịch vụ</p>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if can('recruitment') or can('application') %}
+                    <li class="nav-item has-treeview {{ selectedMainMenu == 'recruitment' ? 'menu-open' : '' }}">
+                        <a href="{{ route('admin_recruitment') }}"
+                           class="nav-link {{ selectedMainMenu == 'recruitment' ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-users"></i>
+                            <p>
+                                Quản lý tuyển dụng
+                                <i class="fas fa-angle-left right"></i>
+                            </p>
+                        </a>
+                        <ul class="nav nav-treeview">
+
+                            {% if can('recruitment') %}
+                                <li class="nav-item">
+                                    <a href="{{ route('admin_recruitment') }}"
+                                       class="nav-link {{ selectedSubMenu == 'recruitment' ? 'active' : '' }}">
+                                        <i class="fas fa-angle-right nav-icon"></i>
+                                        <p>Tuyển dụng</p>
+                                    </a>
+                                </li>
+                            {% endif %}
+                            {% if can('application') %}
+                                <li class="nav-item">
+                                    <a href="{{ route('admin_application') }}"
+                                       class="nav-link {{ selectedSubMenu == 'application' ? 'active' : '' }}">
+                                        <i class="fas fa-angle-right nav-icon"></i>
+                                        <p>Đơn ứng tuyển</p>
+                                    </a>
+                                </li>
+                            {% endif %}
+
+                        </ul>
+                    </li>
+                {% endif %}
+
+                {#                {% if can('page') %} #}
+                {#                    <li class="nav-item"> #}
+                {#                        <a href="{{ route('admin_page') }}" #}
+                {#                           class="nav-link {{ selectedMainMenu == 'page' ? 'active' : '' }}"> #}
+                {#                            <i class="nav-icon far fa-file"></i> #}
+                {#                            <p>Trang nội dung</p> #}
+                {#                        </a> #}
+                {#                    </li> #}
+                {#                {% endif %} #}
+
+                {% if can('widget') %}
+                    <li class="nav-item">
+                        <a href="{{ route('admin_widget') }}"
+                           class="nav-link {{ selectedMainMenu == 'widget' ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-puzzle-piece"></i>
+                            <p>Widget</p>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if can('menu') %}
+                    <li class="nav-item">
+                        <a href="{{ route('admin_menu') }}"
+                           class="nav-link {{ selectedMainMenu == 'menu' ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-bars"></i>
+                            <p>Menu</p>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if can('feedback') %}
+                    <li class="nav-item">
+                        <a href="{{ route('admin_feedback') }}"
+                           class="nav-link {{ selectedMainMenu == 'feedback' ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-address-book"></i>
+                            <p>Feeback</p>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {#                {% if can('province') %} #}
+                {#                    <li class="nav-item"> #}
+                {#                        <a href="{{ route('admin_province') }}" #}
+                {#                           class="nav-link {{ selectedMainMenu == 'province' ? 'active' : '' }}"> #}
+                {#                            <i class="nav-icon fas fa-map-marked"></i> #}
+                {#                            <p>Tỉnh thành</p> #}
+                {#                        </a> #}
+                {#                    </li> #}
+                {#                {% endif %} #}
+
+                {#                {% if can('member') %} #}
+                {#                    <li class="nav-item"> #}
+                {#                        <a href="{{ route('admin_member') }}" #}
+                {#                           class="nav-link {{ selectedMainMenu == 'member' ? 'active' : '' }}"> #}
+                {#                            <i class="nav-icon fas fa-users"></i> #}
+                {#                            <p>Thành viên</p> #}
+                {#                        </a> #}
+                {#                    </li> #}
+                {#                {% endif %} #}
+
+                {% if can('landing_page_home') %}
+                    <li class="nav-item has-treeview {{ selectedMainMenu == 'landing_page' ? 'menu-open' : '' }}">
+                        <a href="{{ route('admin_landing_page_home') }}"
+                           class="nav-link {{ selectedMainMenu == 'landing_page' ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-palette"></i>
+                            <p>
+                                Landing page
+                                <i class="fas fa-angle-left right"></i>
+                            </p>
+                        </a>
+                        <ul class="nav nav-treeview">
+
+                            {% if can('landing_page_home') %}
+                                <li class="nav-item">
+                                    <a href="{{ route('admin_landing_page_home') }}"
+                                       class="nav-link {{ selectedSubMenu == 'landing_page_home' ? 'active' : '' }}">
+                                        <i class="fas fa-angle-right nav-icon"></i>
+                                        <p>Trang chủ</p>
+                                    </a>
+                                </li>
+                            {% endif %}
+
+                        </ul>
+                    </li>
+                {% endif %}
+
+                <li class="nav-header">HỆ THỐNG</li>
+
+                {% if can('file_manager') %}
+                    <li class="nav-item">
+                        <a href="{{ route('admin_file_manager') }}"
+                           class="nav-link {{ selectedMainMenu == 'file_manager' ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-file-archive"></i>
+                            <p>Quản lý file</p>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if can('user') %}
+                    <li class="nav-item">
+                        <a href="{{ route('admin_user') }}"
+                           class="nav-link {{ selectedMainMenu == 'user' ? 'active' : '' }}">
+                            <i class="fas fa-angle-right fa-users-cog"></i>
+                            <p>Quản lý user</p>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if can('setting_general') or can('setting_social') or can('setting_seo') or can('setting_product') %}
+                    <li class="nav-item has-treeview {{ selectedMainMenu == 'setting' ? 'menu-open' : '' }}">
+                        <a href="{{ route('admin_setting_general') }}"
+                           class="nav-link {{ selectedMainMenu == 'setting' ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-cogs"></i>
+                            <p>
+                                Quản lý cấu hình
+                                <i class="fas fa-angle-left right"></i>
+                            </p>
+                        </a>
+                        <ul class="nav nav-treeview">
+
+                            {% if can('setting_general') %}
+                                <li class="nav-item">
+                                    <a href="{{ route('admin_setting_general') }}"
+                                       class="nav-link {{ selectedSubMenu == 'setting_general' ? 'active' : '' }}">
+                                        <i class="fas fa-angle-right nav-icon"></i>
+                                        <p>Cấu hình chung</p>
+                                    </a>
+                                </li>
+                            {% endif %}
+
+                            {#                            {% if can('setting_product') %} #}
+                            {#                                <li class="nav-item"> #}
+                            {#                                    <a href="{{ route('admin_setting_product') }}" #}
+                            {#                                       class="nav-link {{ selectedSubMenu == 'setting_product' ? 'active' : '' }}"> #}
+                            {#                                        <i class="fas fa-angle-right nav-icon"></i> #}
+                            {#                                        <p>Cấu hình sản phẩm</p> #}
+                            {#                                    </a> #}
+                            {#                                </li> #}
+                            {#                            {% endif %} #}
+
+                            {% if can('setting_social') %}
+                                <li class="nav-item">
+                                    <a href="{{ route('admin_setting_social') }}"
+                                       class="nav-link {{ selectedSubMenu == 'setting_social' ? 'active' : '' }}">
+                                        <i class="fas fa-angle-right nav-icon"></i>
+                                        <p>Cấu hình mạng xã hội</p>
+                                    </a>
+                                </li>
+                            {% endif %}
+
+                            {% if can('setting_seo') %}
+                                <li class="nav-item">
+                                    <a href="{{ route('admin_setting_seo') }}"
+                                       class="nav-link {{ selectedSubMenu == 'setting_seo' ? 'active' : '' }}">
+                                        <i class="fas fa-angle-right nav-icon"></i>
+                                        <p>Cấu hình mạng SEO</p>
+                                    </a>
+                                </li>
+                            {% endif %}
+
+                        </ul>
+                    </li>
+                {% endif %}
+
+            </ul>
+        </nav>
+        <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+</aside>

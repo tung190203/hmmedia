@@ -1,0 +1,84 @@
+{% extends "admin.index" %}
+
+{% block title %}{{ category.exists ? 'Sửa danh mục' : 'Thêm mới danh mục' }}{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><a href="{{ route('admin_category') }}">Danh mục</a></li>
+    <li class="breadcrumb-item active">{{ category.exists ? 'Sửa danh mục' : 'Thêm mới danh mục' }}</li>
+{% endblock %}
+
+{% import "admin.forms.input" as formview %}
+{% import "admin.forms.button" as button %}
+
+{% block content %}
+
+    <script src="{{ asset('js/ckfinder/ckfinder.js') }}"></script>
+    <script src="{{ asset('js/ckeditor/ckeditor.js') }}"></script>
+    <script src="{{ asset('backend_assets/js/globals.js') }}"></script>
+    <script>CKFinder.config({connectorPath: '/ckfinder/connector'});</script>
+
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="float-right mb-3">
+                        {{ button.button_save() }}
+                        {% if category.exists %}
+                            {{ button.button_create({'link': route('admin_category_create')}) }}
+                            {{ button.button_delete({'link': route('admin_category_delete', category.id)}) }}
+                        {% endif %}
+                        {{ button.button_back({'link': route('admin_category')}) }}
+                    </div>
+                </div>
+            </div>
+            <div class="card card-primary">
+                <form action="{{ route('admin_category_save', category) }}" method="post" enctype="multipart/form-data"
+                      class="form-horizontal" id="formDataGrid">
+                    {{ csrf_field() }}
+                    <div class="card-body">
+
+                        <div class="form-group row">
+                            <label class="col-sm-3 col-form-label">Tên danh mục</label>
+                            <div class="col-sm-9">
+                                <input type="text" name="name" value="{{ old('name') ? old('name') : category.name }}"
+                                       id="name" onkeyup="changeNameToSlug('name', 'slug')" autocomplete="off"
+                                       class="form-control" placeholder="Tên danh mục">
+                            </div>
+                        </div>
+                        {{ formview.input({'label': 'Slug','name': 'slug','value': old('slug') ? old('slug') : category.slug , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Sắp xếp','name': 'order_no','value': old('order_no') ? old('order_no') : category.order_no|default(9999999) , 'errors': errors}) }}
+                        {{ formview.select({'label': 'Danh mục cha','name': 'parent_id','text_root': '__ROOT__','options': list_categories, 'errors': errors}) }}
+
+                        {{ formview.upload({'label': 'Banner','id': 'banner','name': 'banner',
+                            'id_preview': 'banner_preview','id_input_image': 'banner_input','value':  old('banner') ? old('banner') : category.banner
+                        }) }}
+                        {{ formview.upload({'label': 'Image','id': 'image','name': 'image',
+                            'id_preview': 'image_preview','id_input_image': 'image_input','value':  old('image') ? old('image') : category.image
+                        }) }}
+                        {{ formview.upload({'label': 'Icon','id': 'icon','name': 'icon',
+                            'id_preview': 'icon_preview','id_input_image': 'icon_input','value':  old('icon') ? old('icon') : category.icon
+                        }) }}
+
+                        {{ formview.button_switch({'label': 'Hiển thị','name': 'state','value': category.state|default(1) , 'id': 'state', 'errors': errors}) }}
+
+                        {% if category.type == constant('App\\Models\\Category::CATEGORY_TYPE_SERVICE') %}
+                            {{ formview.button_switch({'label': 'Ẩn list other','name': 'hide_bottom','value': category.hide_bottom|default(0) , 'id': 'hide_bottom', 'errors': errors}) }}
+                            {{ formview.input({'label': 'Tiêu đề của mô tả','name': 'name_2','value': old('name_2') ? old('name_2') : category.name_2 , 'errors': errors}) }}
+                            {{ formview.input({'label': 'Tiêu list other','name': 'name_3','value': old('name_3') ? old('name_3') : category.name_3 , 'errors': errors}) }}
+                        {% endif %}
+                        {{ formview.textarea({'label': 'Mô tả','name': 'sapo','value': old('sapo') ? old('sapo') : category.sapo ,'id': 'sapo','editor': true}) }}
+                        {{ formview.textarea({'label': 'Nội dung chi tiết','name': 'content','value': old('content') ? old('content') : category.content ,'id': 'content','editor': true}) }}
+
+                        {{ formview.input({'label': 'Meta title','name': 'meta_title','value': old('meta_title') ? old('meta_title') : category.meta_title , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Meta keywords','name': 'meta_keys','value': old('meta_keys') ? old('meta_keys') : category.meta_keys , 'errors': errors}) }}
+                        {{ formview.textarea({'label': 'Meta description','name': 'meta_des','value': old('meta_des') ? old('meta_des') : category.meta_des , 'errors': errors}) }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block script %}
+
+{% endblock %}

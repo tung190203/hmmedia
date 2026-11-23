@@ -1,0 +1,75 @@
+{% extends "index" %}
+{% block content %}
+
+    <div class="page__content">
+        <!-- main content-->
+        <div class="container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a class="link-unstyled" href="{{ route('home_page') }}">Trang chủ</a>
+                </li>
+                <li class="breadcrumb-item active">Thông tin tài khoản</li>
+            </ol>
+            <div class="grid-2 mb-50">
+                <div class="grid-2__main grid-2__main--custom">
+
+                    <section class="section-4 h-100">
+                        <div class="section-4__header">
+                            <h2 class="section-4__title">Đơn hàng của tôi</h2>
+                        </div>
+                        {% if orders|length > 0 %}
+                            <table class="table table-expand-lg acc-orders mb-0">
+                                <thead>
+                                <tr>
+                                    <th nowrap="nowrap">Mã đơn hàng</th>
+                                    <th nowrap="nowrap">Ngày mua</th>
+                                    <th>Sản phẩm</th>
+                                    <th nowrap="nowrap">Tổng tiền</th>
+                                    <th nowrap="nowrap">Trạng thái đơn hàng</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for order in orders %}
+                                    <tr>
+                                        <td data-label="Mã đơn hàng">
+                                            <a class="text-secondary"
+                                               href="{{ route('member_order_detail', order.code) }}">{{ order.code }}</a>
+                                        </td>
+                                        <td data-label="Ngày mua">{{ order.created_at|date('d/m/Y') }}</td>
+                                        <td data-label="Sản phẩm">
+                                            {% for order_detail in order.order_details %}
+                                                <div><a class="text-dark"
+                                                        href="{{ url_product(order_detail.product) }}">
+                                                        {{ order_detail.product.name }}</a>
+                                                </div>
+                                            {% endfor %}
+                                        </td>
+                                        <td data-label="Tổng tiền">{{ (order.total_cost + order.price_ship - order.discount)|number_format() }}
+                                            đ
+                                        </td>
+                                        <td data-label="Trạng thái đơn hàng">{{ order.getStatus()|raw }}</td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                            {{ orders.links()|raw }}
+                        {% else %}
+                            <p class="text-danger p-3">Chưa có đơn hàng nào</p>
+                        {% endif %}
+                    </section>
+                </div>
+
+                {% include 'member/aside' %}
+
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block css %}
+
+{% endblock %}
+
+{% block script_header %}
+{% endblock %}

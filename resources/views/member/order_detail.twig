@@ -1,0 +1,144 @@
+{% extends "index" %}
+{% block content %}
+
+    <div class="page__content">
+        <!-- main content-->
+        <div class="container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a class="link-unstyled" href="{{ route('home_page') }}">Trang chủ</a>
+                </li>
+                <li class="breadcrumb-item active">Thông tin tài khoản</li>
+            </ol>
+
+            {#Đặt hàng thành công#}
+            {% if session('new_order') %}
+                <div class="md-success modal show" tabindex="-1" id="modal_new_order_success">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content md-success__content">
+                            <div class="text-center mb-4">
+                                <img src="{{ asset('images/icon-check-circle-white.png') }}"
+                                     alt="icon circle white" width="60" height="60"/>
+                            </div>
+                            <div class="text-white text-center mb-30">
+                                <div class="text-700 text-uppercase mb-1">Bạn đã đặt hàng thành công</div>
+                                <div>Số đơn hàng: <strong>#{{ session('new_order') }}</strong></div>
+                                <div>Thời gian giao hàng: <strong>3 - 5 ngày</strong></div>
+                                <div class="text-italic">Bạn sẽ sớm nhận được email xác nhận đơn hàng từ chúng
+                                    tôi!
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <button class="button button--gradient" type="button"
+                                        data-dismiss="modal">Tiếp tục mua hàng
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="grid-2 mb-50 {% if not member %}d-block{% endif %}">
+                <div class="grid-2__main grid-2__main--custom">
+                    <section class="section-4">
+                        <div class="section-4__header">
+                            <h2 class="section-4__title">Chi tiết đơn hàng <b>#{{ order.code }}</b></h2>
+                        </div>
+                        <table class="table table-expand-lg acc-orders mb-0">
+                            <thead>
+                            <tr>
+                                <th><b>Sản phẩm</b></th>
+                                <th nowrap="nowrap"><b>Tổng tiền</b></th>
+                                <th nowrap="nowrap"><b>Trạng thái đơn hàng</b></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for order_detail in order_details %}
+                                <tr>
+                                    <td data-label="Sản phẩm">
+                                        <div>
+                                            <a class="text-dark"
+                                               href="{{ url_product(order_detail.product) }}">
+                                                {{ order_detail.product.name }}</a><br>
+                                            Số lượng: {{ order_detail.quantity }}<br>
+                                            Ngày mua: {{ order_detail.created_at|date('d/m/Y') }}
+                                        </div>
+                                    </td>
+                                    <td data-label="Tổng tiền">
+                                        Tổng đơn hàng: <b>{{ order.total_cost|number_format() }} đ</b><br>
+                                        Phí vận chuyển:
+                                        {% if order.price_ship > 0 %}
+                                        + <b>{{ order.price_ship|number_format() }} đ</b>
+                                    {% else %}
+                                        <b>Free ship</b>
+                                        {% endif %}<br>
+                                        {% if order.discount %}
+                                            Giảm giá: <b>- {{ order.discount|number_format() }} đ</b><br>
+                                        {% endif %}
+                                        Tổng tiền:
+                                        <b>{{ (order.total_cost + order.price_ship - order.discount)|number_format() }}
+                                            đ</b>
+                                    </td>
+                                    <td data-label="Trạng thái đơn hàng">{{ order.getStatus()|raw }}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </section>
+                    <section class="section-4">
+                        <div class="section-4__header">
+                            <h2 class="section-4__title">Thông tin vận chuyển</h2>
+                        </div>
+                        <table class="table acc-orders mb-0">
+                            <thead>
+                            <tr>
+                                <th>Họ và tên</th>
+                                <th nowrap="nowrap">{{ order_info.name }}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>Số điện thoại</td>
+                                <td>{{ order_info.phone }}</td>
+                            </tr>
+                            <tr>
+                                <td>Email</td>
+                                <td>{{ order_info.email }}</td>
+                            </tr>
+                            <tr>
+                                <td>Địa chỉ</td>
+                                <td>{{ order_info.address }}</td>
+                            </tr>
+                            <tr>
+                                <td>Tỉnh/Thành phố</td>
+                                <td>{{ order_info.province.name }}</td>
+                            </tr>
+                            <tr>
+                                <td>Quận/Huyện</td>
+                                <td>{{ order_info.district.name }}</td>
+                            </tr>
+                            <tr>
+                                <td>Phường/Xã</td>
+                                <td>{{ order_info.ward.name }}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+
+                {% if member %}
+                    {% include 'member/aside' %}
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block css %}
+
+{% endblock %}
+
+{% block script_header %}
+{% endblock %}

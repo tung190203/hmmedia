@@ -1,0 +1,91 @@
+{% extends "index" %}
+{% block content %}
+
+    <div class="page__content">
+        <!-- main content-->
+        <div class="container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a class="link-unstyled" href="{{ route('home_page') }}">Trang chủ</a>
+                </li>
+                <li class="breadcrumb-item active">Thông báo của tôi</li>
+            </ol>
+            <div class="grid-2 mb-50">
+                <div class="grid-2__main grid-2__main--custom">
+                    <section class="section-4">
+                        <div class="section-4__header pb-0">
+                            <h2 class="section-4__title">Thông báo của tôi</h2>
+                            <ul class="nav notification-tabs">
+                                <li class="nav-item">
+                                    <a class="nav-link active" href="#notification-tab-1" data-toggle="tab">
+                                        <i class="fa fa-2x fa-fw fa-home"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#notification-tab-2" data-toggle="tab">
+                                        <i class="fa fa-2x fa-fw fa-gift"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#notification-tab-3" data-toggle="tab">
+                                        <i class="fa fa-2x fa-fw fa-list"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#notification-tab-4" data-toggle="tab">
+                                        <i class="fa fa-2x fa-fw fa-clock-o"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="notification-tab-1">
+                                <table class="table table-expand-lg acc-notification">
+                                    <tbody>
+                                    {% for notification in member_notifications %}
+                                        {% include 'member/item_nofitication' %}
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="tab-pane fade" id="notification-tab-2">
+                                <table class="table table-expand-lg acc-notification">
+                                    <tbody>
+                                    {% for notification in member_notification_groups.gift %}
+                                        {% include 'member/item_nofitication' %}
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="tab-pane fade" id="notification-tab-3">
+                                <table class="table table-expand-lg acc-notification">
+                                    {% for notification in member_notification_groups.order %}
+                                        {% include 'member/item_nofitication' %}
+                                    {% endfor %}
+                                </table>
+                            </div>
+                            <div class="tab-pane fade" id="notification-tab-4">
+                                <table class="table table-expand-lg acc-notification">
+                                    {% for notification in member_notification_groups.system %}
+                                        {% include 'member/item_nofitication' %}
+                                    {% endfor %}
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                {% include 'member/aside' %}
+
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block css %}
+
+{% endblock %}
+
+{% block script %}
+{% endblock %}

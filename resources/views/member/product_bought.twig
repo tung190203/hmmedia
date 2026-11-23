@@ -1,0 +1,56 @@
+{% extends "index" %}
+{% block content %}
+
+    <div class="page__content">
+        <!-- main content-->
+        <div class="container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a class="link-unstyled" href="{{ route('home_page') }}">Trang chủ</a>
+                </li>
+                <li class="breadcrumb-item active">Sản phẩm đã mua</li>
+            </ol>
+            <div class="grid-2 mb-50">
+                <div class="grid-2__main grid-2__main--custom">
+                    <section class="section-4">
+                        <div class="section-4__header">
+                            <h2 class="section-4__title">Nhận xét sản phẩm đã mua</h2>
+                        </div>
+                    </section>
+                    <div class="pd-grid-4">
+                        {% for order in orders %}
+                            {% for order_detail in order.order_details %}
+                                <div class="pd-grid-4__col">
+                                    <div class="product-10">
+                                        <a class="product-10__frame" href="{{ url_product(order_detail.product) }}">
+                                            <img src="{{ resizeImage(order_detail.product.image, 250, 250) }}"
+                                                 alt="{{ order_detail.product.name }}"/>
+                                        </a>
+                                        <h3 class="product-10__title">
+                                            <a href="{{ url_product(order_detail.product) }}">
+                                                {{ order_detail.product.name }}</a>
+                                        </h3>
+                                        <a class="product-10__btn"
+                                           href="{{ url_product(order_detail.product) }}#pd-tab-3">Viết nhận xét</a>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {% include 'member/aside' %}
+
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block css %}
+
+{% endblock %}
+
+{% block script %}
+
+{% endblock %}

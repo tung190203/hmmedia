@@ -1,0 +1,66 @@
+{% extends "admin.index" %}
+
+{% block title %}{{ application.exists ? 'Sửa application' : 'Thêm mới application' }}{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><a href="{{ route('admin_application') }}">Recruitment</a></li>
+    <li class="breadcrumb-item active">{{ application.exists ? 'Sửa application' : 'Thêm mới application' }}</li>
+{% endblock %}
+
+{% import "admin.forms.input" as formview %}
+{% import "admin.forms.button" as button %}
+
+{% block content %}
+
+    <script src="{{ asset('js/ckfinder/ckfinder.js') }}"></script>
+    <script src="{{ asset('js/ckeditor/ckeditor.js') }}"></script>
+    <script src="{{ asset('backend_assets/js/globals.js') }}"></script>
+    <script>CKFinder.config({connectorPath: '/ckfinder/connector'});</script>
+
+    <hr class="mt-0">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="float-right mb-3">
+                        {{ button.button_save() }}
+                        {% if application.exists %}
+                            {{ button.button_delete({'link': route('admin_application_delete', application.id)}) }}
+                        {% endif %}
+                        {{ button.button_back({'link': route('admin_application')}) }}
+                    </div>
+                </div>
+            </div>
+            <div class="card card-primary">
+                <form action="{{ route('admin_application_save', application) }}" method="post"
+                      enctype="multipart/form-data"
+                      class="form-horizontal" id="formDataGrid">
+                    {{ csrf_field() }}
+                    <div class="card-body">
+                        {{ formview.input({'label': 'Họ và tên','name': 'name','value': old('name') ? old('name') : application.name , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Email','name': 'email','value': old('email') ? old('email') : application.email , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Phone','name': 'phone','value': old('phone') ? old('phone') : application.phone , 'errors': errors}) }}
+                        {{ formview.select({'label': 'Ngành nghề','name': 'profession_id','name': 'profession_id','options': options.profession, 'errors': errors}) }}
+                        {{ formview.select({'label': 'Trạng thái','name': 'state','name': 'state','options': options.status, 'errors': errors}) }}
+                        {% if application.cv %}
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">CV</label>
+                                <div class="col-sm-9">
+                                    <a href="{{ url('/uploads/cv') }}/{{ application.cv }}" target="_blank">Xem CV</a>
+                                </div>
+                            </div>
+                        {% endif %}
+                        {{ formview.textarea({'label': 'Thư ứng tuyển','name': 'content','value': old('content') ? old('content') : application.content,'id': 'content','editor': true}) }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block script %}
+
+{% endblock %}
+
+{% block css %}
+{% endblock %}

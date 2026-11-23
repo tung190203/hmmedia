@@ -1,0 +1,84 @@
+<div class="container div-capacity-profiles">
+    
+    <section class='sub-com p-3'>
+        <div class="row pb-3">
+            <div class="col-12 col-md-4 col-lg-3 div-left pb-3">
+                <img id="hm-logo" class='hmg-logo' src="{{data.hm.logo}}" alt="">
+            </div>
+            <div class="col div-right">
+                <div class="text">
+                    {{data.hm.text_1}}
+                </div>
+                <div class="download-btn text-end p-3 pe-0">
+                    <a class="n-btn hm-download-btn" style="" href=" {{data.hm.file}}" target="_blank">Tải hồ sơ năng lực</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class='sub-com p-3'>
+        <div class="row pb-3">
+            <div class="col-12 col-md-4 col-lg-3 div-left pb-3">
+                <img id="vrplus-logo" class='hmg-logo' src="{{data.vrplus.logo}}" alt="">
+            </div>
+            <div class="col div-right">
+                <div class="text">
+                    {{data.vrplus.text_1}}
+                </div>
+                <div class="download-btn text-end p-3 pe-0">
+                    <a class="n-btn vrplus-download-btn btn-1 me-2 d-none" href="{{data.vrplus.file_1}}" target="_blank">Tải hồ sơ 3D VR/AR</a>
+                    <a class="n-btn vrplus-download-btn btn-2" href="{{data.vrplus.file_2}}" target="_blank">Tải hồ sơ VR Plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class='sub-com p-3 d-none-'>
+        <div class="row pb-3">
+            <div class="col-12 col-md-4 col-lg-3 div-left pb-3">
+                <img id="arplus-logo" class='hmg-logo d-none-' src="{{data.arplus.logo}}" alt="">
+            </div>
+            <div class="col div-right">
+                <div class="text">
+                    {{data.arplus.text_1}}
+                </div>
+                <div class="download-btn text-end p-3 pe-0">
+                    <a class="n-btn vrplus-download-btn btn-1 me-2 d-none-" href="{{data.arplus.file_1}}" target="_blank">Tải hồ sơ 3D VR/AR</a>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+</div> 
+<script>
+    function set_hmg_page_style_2(){
+        if (window.matchMedia('(min-width: 576px)').matches) {
+            $('[page_name="capacity_profiles"] section.banner-2').removeClass("hmg_page_style_2");
+        } else {
+            $('[page_name="capacity_profiles"] section.banner-2').addClass("hmg_page_style_2");
+        }
+    }
+    function set_vrplus_logo_style(){
+        var hm_logo = $('.div-capacity-profiles #hm-logo');
+        $('.div-capacity-profiles #vrplus-logo').height( hm_logo.height() );
+    }
+    function hide_bottom_download_btn(){
+        var btn_download = $('#bottom_download_btn');
+        btn_download.hide();
+    }
+    page_loader_script = function(){
+		set_hmg_page_style_2();
+        //set_vrplus_logo_style();
+        hide_bottom_download_btn();
+		$(window).on('resize', function(){
+			set_hmg_page_style_2();
+            set_vrplus_logo_style();
+		});
+	}
+</script>
+
+
+
+
+
+
+   

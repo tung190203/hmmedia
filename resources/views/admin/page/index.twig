@@ -1,0 +1,43 @@
+{% extends "admin.index" %}
+
+{% block title %}Quản lý trang nội dung{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item active">Trang nội dung</li>
+{% endblock %}
+
+{% import "admin.forms.button" as button %}
+
+{% block content %}
+
+    <hr class="mt-0">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="float-right mb-3">
+                        {{ button.button_save() }}
+                        {{ button.button_create({'link': route('admin_page_create')}) }}
+                        {{ button.button_delete_checkbox({'link': route('admin_page_delete_checkbox')}) }}
+                        {{ button.button_back() }}
+                    </div>
+                </div>
+            </div>
+
+            <form method="post" action="{{ route('admin_page_save_data_index') }}" id="formDataGrid">
+                {{ csrf_field() }}
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body table-responsive p-0">
+                                {{ dataGrid|raw }}
+                            </div>
+                        </div>
+                        {{ pages.links()|raw }}
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+{% endblock %}

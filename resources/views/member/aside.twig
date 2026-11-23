@@ -1,0 +1,39 @@
+<div class="grid-2__aside">
+    <div class="media align-items-center mb-3">
+        <div class="frame-circle mr-20" style="width: 50px">
+            <img src="{{ member.getAvatar() }}" onerror="this.src= '{{ getDefaultAvatar(member.name) }}'"
+                 alt="Avatar"/>
+        </div>
+        <div class="media-body">
+            <div class="text-12">Tài khoản của</div>
+            <div>{{ member.name }}</div>
+        </div>
+    </div>
+    <ul class="acc-menu">
+        <li class="acc-menu__item">
+            <a class="acc-menu__link {% if setting.menu_member == 'profile' %}active{% endif %}"
+               href="{{ route('member_profile') }}">
+                <i class="fa fa-lg fa-fw fa-user"></i>Thông tin tài khoản</a>
+        </li>
+        <li class="acc-menu__item">
+            <a class="acc-menu__link {% if setting.menu_member == 'notification' %}active{% endif %}"
+               href="{{ route('member_notification') }}">
+                <i class="fa fa-lg fa-fw fa-bell"></i>Thông báo của tôi</a>
+        </li>
+        <li class="acc-menu__item">
+            <a class="acc-menu__link {% if setting.menu_member == 'order' %}active{% endif %}"
+               href="{{ route('member_order') }}">
+                <i class="fa fa-lg fa-fw fa-book"></i>Quản lý đơn hàng</a>
+        </li>
+        <li class="acc-menu__item">
+            <a class="acc-menu__link {% if setting.menu_member == 'product_bought' %}active{% endif %}"
+               href="{{ route('member_product_bought') }}">
+                <i class="fa fa-lg fa-fw fa-pencil-square-o"></i>Nhận xét sản phẩm đã mua</a>
+        </li>
+        <li class="acc-menu__item">
+            <a class="acc-menu__link {% if setting.menu_member == 'product_viewed' %}active{% endif %}"
+               href="{{ route('member_product_viewed') }}">
+                <i class="fa fa-lg fa-fw fa-eye"></i>Sản phẩm bạn đã xem</a>
+        </li>
+    </ul>
+</div>

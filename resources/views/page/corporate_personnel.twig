@@ -1,0 +1,68 @@
+<div class="container corporate_personnel_list">
+	{# <h5 class="card-title ms-2 me-2 mt-4 ">Nhóm 1</h5> #}
+	<div class="row">
+		{% for member in data.corporate_personnel_list[1] %}
+			<div class="box col-12 col-sm-6 col-md-4 col-lg-3  text-center ">
+				<div class="inner  m-2 rounded  bg-body pb-2">
+					<div class="avatar  m-3" style="background-image:url({{ member.img }});">
+						
+					</div>
+					<div class="name p-1 fw-bold">
+						{{ member.text_1 }}
+					</div>
+                    <div class="position p-1">
+						{{ member.text_2 | raw }}
+					</div>
+				</div>
+
+			</div>
+		{% endfor %}
+    </div>
+
+    {# <h5 class="card-title ms-2 me-2 mt-4 ">Nhóm 2</h5>
+	<div class="row">
+		{% for member in data.corporate_personnel_list[1] %}
+			<div class="box col-12 col-sm-6 col-md-4 col-lg-3  text-center ">
+				<div class="inner  m-2 rounded shadow-sm-- bg-body pb-2">
+					<div class="avatar  m-3" style="background-image:url({{ member.img }});">
+						
+					</div>
+					<div class="name p-1 fw-bold">
+						{{ member.text_1 }}
+					</div>
+                    <div class="position p-1">
+						{{ member.text_2 }}
+					</div>
+				</div>
+
+			</div>
+		{% endfor %}
+    </div> #}
+
+</div>
+<script>
+	function set_avatar_size(){
+		var a=$('.corporate_personnel_list .inner .avatar');
+		var w=a.width();
+		a.height(w);
+	}
+	function capacity_profile_btn_click(obj) {
+		return false;
+		obj.click(function (event) {
+			event.preventDefault();
+		}).on('click', function () {
+			$('#capacity_profile_btn_click_open_modal').trigger('click');
+		});
+	}
+	
+	page_loader_script = function(){
+		var capacity_profile_btn = $('a.btn-download.n-btn');
+		capacity_profile_btn_click(capacity_profile_btn);
+		var capacity_profile_menu = $('a[menu_key="31"]'); 
+		capacity_profile_btn_click(capacity_profile_menu);
+		set_avatar_size();
+		$(window).on('resize', function(){
+			set_avatar_size();
+		});
+	}
+</script>

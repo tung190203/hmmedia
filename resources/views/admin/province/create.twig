@@ -1,0 +1,48 @@
+{% extends "admin.index" %}
+
+{% block title %}{{ province.exists ? 'Sửa tỉnh thành' : 'Thêm mới tỉnh thành' }}{% endblock %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item"><a href="{{ route('admin_province') }}">Tin tức</a></li>
+    <li class="breadcrumb-item active">{{ province.exists ? 'Sửa tỉnh thành' : 'Thêm mới tỉnh thành' }}</li>
+{% endblock %}
+
+{% import "admin.forms.input" as formview %}
+{% import "admin.forms.button" as button %}
+
+{% block content %}
+    <hr class="mt-0">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="float-right mb-3">
+                        {{ button.button_save() }}
+                        {% if province.exists %}
+                            {{ button.button_create({'link': route('admin_province_create')}) }}
+                            {{ button.button_delete({'link': route('admin_province_delete', province.id)}) }}
+                        {% endif %}
+                        {{ button.button_back({'link': route('admin_province')}) }}
+                    </div>
+                </div>
+            </div>
+            <div class="card card-primary">
+                <form action="{{ route('admin_province_save', province) }}" method="post" enctype="multipart/form-data"
+                      class="form-horizontal" id="formDataGrid">
+                    {{ csrf_field() }}
+                    <div class="card-body">
+                        {{ formview.input({'label': 'Tên','name': 'name','value': old('name') ? old('name') : province.name , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Tên tiếng anh','name': 'name_en','value': old('name_en') ? old('name_en') : province.name_en , 'errors': errors}) }}
+                        {{ formview.input({'label': 'Phí ship','name': 'price_ship','value': old('price_ship') ? old('price_ship') : province.price_ship , 'errors': errors}) }}
+                        {{ formview.input({'label': 'STT','name': 'order_no','value': old('order_no') ? old('order_no') : province.order_no , 'errors': errors}) }}
+                        {{ formview.button_switch({'label': 'Hiển thị','name': 'state','value': province.state|default(1) , 'id': 'state', 'errors': errors}) }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block script %}
+
+{% endblock %}

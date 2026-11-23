@@ -1,0 +1,216 @@
+{% extends "index" %}
+{% block content %}
+
+    <div class="page__content">
+        <!-- main content-->
+        <div class="container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a class="link-unstyled" href="{{ route('home_page') }}">Trang chủ</a>
+                </li>
+                <li class="breadcrumb-item active">Thông tin tài khoản</li>
+            </ol>
+            <div class="grid-2 mb-50">
+                <div class="grid-2__main grid-2__main--custom">
+                    <form class="section-4 js-form_update_profile" method="post" action=""
+                          enctype="multipart/form-data">
+                        {{ csrf_field() }}
+                        <div class="section-4__header">
+                            <h2 class="section-4__title">Hồ sơ của tôi</h2>
+                            <div class="section-4__subtitle">Quản lý thông tin hồ sơ để bảo mật tài khoản</div>
+                            {% if session('message') %}
+                                <div class="alert alert-success mt-3" role="alert">
+                                    {{ session('message') }}
+                                </div>
+                            {% endif %}
+                            {% if session('error') %}
+                                <div class="alert alert-danger mt-3" role="alert">
+                                    {{ session('error') }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="section-4__body">
+                            <div class="acc-grid">
+                                <div class="acc-grid__main">
+                                    <div class="acc-form">
+                                        <div class="form-row gutter-20 mb-3">
+                                            <label class="acc-form__label col-form-label col-md-3">Họ và tên</label>
+                                            <div class="col-md-9">
+                                                <input class="form-control" type="text" name="name"
+                                                       value="{{ old('name') ? old('name') : member.name }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-row gutter-20 mb-3">
+                                            <label class="acc-form__label col-form-label col-md-3">Số điện thoại</label>
+                                            <div class="col-md-9">
+                                                <input class="form-control" type="text" name="phone"
+                                                       value="{{ old('phone') ? old('phone') : member.phone }}"
+                                                       required>
+                                            </div>
+                                        </div>
+                                        <div class="form-row gutter-20 mb-3">
+                                            <label class="acc-form__label col-form-label col-md-3">Email</label>
+                                            <div class="col-md-9">
+                                                <input class="form-control" type="email" name="email"
+                                                       value="{{ member.email }}" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="form-row gutter-20 mb-3">
+                                            <label class="acc-form__label col-form-label col-md-3">Giới tính</label>
+                                            <div class="col-md-9">
+                                                <div class="form-inline">
+                                                    <div class="mr-3 py-1">
+                                                        <label class="radio-styled">
+                                                            <input class="radio-styled__input" type="radio"
+                                                                   name="gender" value="1"
+                                                                   {% if (old('gender') ? old('gender') : member.gender) == 1 %}checked{% endif %}/>
+                                                            <span class="radio-styled__icon"></span>Nam
+                                                        </label>
+                                                    </div>
+                                                    <div class="mr-3 py-1">
+                                                        <label class="radio-styled">
+                                                            <input class="radio-styled__input" type="radio"
+                                                                   name="gender" value="0"
+                                                                   {% if (old('gender') ? old('gender') : member.gender) == 0 %}checked{% endif %}/>
+                                                            <span class="radio-styled__icon"></span>Nữ
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row gutter-20 mb-3">
+                                            <label class="acc-form__label col-form-label col-md-3">Ngày sinh</label>
+                                            <div class="col-md-9">
+                                                <div class="form-row">
+                                                    <div class="col-4">
+                                                        <select class="custom-select" name="birth_day[day]">
+                                                            {% for i in 1..31 %}
+                                                                <option value="{{ i }}"
+                                                                        {% if (old('birth_day') ? old('birth_day').day : member.birth_day|date('d')) == i %}selected{% endif %}>{{ i }}</option>
+                                                            {% endfor %}
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <select class="custom-select" name="birth_day[month]">
+                                                            {% for i in 1..12 %}
+                                                                <option value="{{ i }}"
+                                                                        {% if (old('birth_day') ? old('birth_day').month : member.birth_day|date('m')) == i %}selected{% endif %}>
+                                                                    Tháng {{ i }}</option>
+                                                            {% endfor %}
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <select class="custom-select" name="birth_day[year]">
+                                                            {% for i in 1955..2020 %}
+                                                                <option value="{{ i }}"
+                                                                        {% if (old('birth_day') ? old('birth_day').year : member.birth_day|date('Y')) == i %}selected{% endif %}>{{ i }}</option>
+                                                            {% endfor %}
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row gutter-20 mb-3">
+                                            <div class="col-md-9 ml-auto">
+                                                <label class="checkbox-styled">
+                                                    <input class="checkbox-styled__input js-check_change_pass"
+                                                           type="checkbox" name="check_change_pass" value="1"
+                                                           {% if old('check_change_pass') %}checked{% endif %}/>
+                                                    <span class="checkbox-styled__icon"></span>Thay đổi mật khẩu
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="js-wrap_change_pass {% if old('check_change_pass') %}active{% endif %}">
+                                            <div class="form-row gutter-20 mb-3">
+                                                <label class="acc-form__label col-form-label col-md-3">Mật khẩu
+                                                    cũ</label>
+                                                <div class="col-md-9">
+                                                    <input class="form-control" type="password" name="password"
+                                                           value="" placeholder="Nhập mật khẩu cũ">
+                                                </div>
+                                            </div>
+                                            <div class="form-row gutter-20 mb-3">
+                                                <label class="acc-form__label col-form-label col-md-3">Mật khẩu
+                                                    mới</label>
+                                                <div class="col-md-9">
+                                                    <input class="form-control" type="password" name="password_new"
+                                                           value="" placeholder="Mật khẩu từ 6 đến 32 ký tự">
+                                                </div>
+                                            </div>
+                                            <div class="form-row gutter-20 mb-3">
+                                                <label class="acc-form__label col-form-label col-md-3">Nhập lại</label>
+                                                <div class="col-md-9">
+                                                    <input class="form-control" type="password"
+                                                           name="password_new_confirm"
+                                                           value="" placeholder="Nhập lại mật khẩu mới">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-row gutter-20">
+                                            <div class="col-md-9 ml-auto">
+                                                <button class="button rounded" type="submit">Cập nhật</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="acc-grid__aside">
+                                    <div class="avatar-input">
+                                        <div class="avatar-input__preview">
+                                            <img class="js-avatar-preview"
+                                                 src="{{ member.getAvatar() }}"
+                                                 onerror="this.src ='{{ getDefaultAvatar(member.name) }}'"
+                                                 alt="Avatar"/>
+                                        </div>
+                                        <div class="avatar-input__label">
+                                            <label class="overflow-hidden">
+                                                <input class="js-avatar-input" type="file"
+                                                       name="avatar"/><span>Chọn ảnh</span>
+                                            </label>
+                                        </div>
+                                        <div class="avatar-input__text">
+                                            <div>Dung lượng file tối đa 2 MB</div>
+                                            <div>Định dạng: .JPEG, .PNG</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    {#                    <section class="section-4">#}
+                    {#                        <div class="section-4__header">#}
+                    {#                            <h2 class="section-4__title">Liên kết tài khoản mạng xã hội</h2>#}
+                    {#                        </div>#}
+                    {#                        <div class="section-4__body">#}
+                    {#                            <div class="acc-social"><img class="mr-3" src="./images/icon-facebook-square.png"#}
+                    {#                                                         alt=""><span class="mr-2">Facebook</span><i#}
+                    {#                                    class="fa fa-lg fa-check-circle"></i>#}
+                    {#                                <div class="ml-auto"><span>Đã liên kết</span></div>#}
+                    {#                            </div>#}
+                    {#                            <div class="acc-social"><img class="mr-3" src="./images/icon-zalo-square.png" alt=""><span#}
+                    {#                                    class="mr-2">Zalo</span>#}
+                    {#                                <div class="ml-auto"><a href="#!">Liên kết</a></div>#}
+                    {#                            </div>#}
+                    {#                            <div class="acc-social"><img class="mr-3" src="./images/icon-google-plus-circle.png" alt=""><span#}
+                    {#                                    class="mr-2">Google</span>#}
+                    {#                                <div class="ml-auto"><a href="#!">Liên kết</a></div>#}
+                    {#                            </div>#}
+                    {#                        </div>#}
+                    {#                    </section>#}
+                </div>
+
+                {% include 'member/aside' %}
+
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block css %}
+
+{% endblock %}
+
+{% block script %}
+
+{% endblock %}
