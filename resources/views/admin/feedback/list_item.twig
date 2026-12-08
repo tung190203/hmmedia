@@ -28,7 +28,7 @@
         <td>{{ fb.subject|default('Liên hệ') }}</td>
         <td>{{ fb.phone|default(fb.email) }}</td>
         <td>{{ str_limit(fb.content|raw, 100) }}</td>
-        <td>{{ fb.created_at }}</td>
+        <td class="text-nowrap">{{ fb.created_at }}</td>
     </tr>
 {% endfor %}
 </tbody>
