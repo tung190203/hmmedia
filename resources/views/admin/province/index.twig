@@ -13,7 +13,6 @@
     <section class="content">
         <div class="container-fluid">
             <div class="row">
-                <div class="col-xl-3"></div>
                 <div class="col-xl-6 text-center">
                     <form action="" method="GET" class="form-filter-top-index">
                         <div class="row">
@@ -39,8 +38,8 @@
                         </div>
                     </form>
                 </div>
-                <div class="col-xl-3">
-                    <div class="float-right mb-3">
+                <div class="col-xl-6">
+                    <div class="float-right mb-3 text-nowrap">
                         {{ button.button_save() }}
                         {{ button.button_create({'link': route('admin_province_create')}) }}
                         {% if filter.state != 2 %}
